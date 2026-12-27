@@ -71,7 +71,7 @@
       max-width: 360px;
       min-height: 100vh;
       margin: 0 auto;
-      padding: 18px 14px 36px;
+      padding: 18px 14px 40px;
       background:
         linear-gradient(180deg, rgba(251, 246, 238, 0.96) 0%, rgba(247, 235, 228, 0.96) 55%, rgba(243, 213, 210, 0.92) 100%);
       box-shadow: 0 20px 55px rgba(79, 12, 23, 0.2);
@@ -109,69 +109,57 @@
       z-index: 1;
     }
 
-    /* Typography */
-    .serif {
-      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    /* Floating music toggle button */
+    .music-toggle {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 166px));
+      z-index: 75;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(220, 193, 147, 0.72);
+      background: rgba(107, 18, 32, 0.92);
+      color: var(--ivory);
+      box-shadow: 0 6px 18px rgba(45, 7, 13, 0.28);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease, opacity 0.2s ease;
     }
 
+    .music-toggle:active {
+      transform: scale(0.92);
+    }
+
+    .music-toggle.muted {
+      background: rgba(251, 246, 238, 0.92);
+      color: var(--red-deep);
+      border-color: rgba(107, 18, 32, 0.28);
+    }
+
+    .music-toggle.playing::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(220, 193, 147, 0.65);
+      animation: musicRing 2.1s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes musicRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    /* Typography */
     .eyebrow {
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--red-mid);
-    }
-
-    /* Layered cut-paper card wrapper */
-    .paper-stack {
-      position: relative;
-      margin-bottom: 18px;
-    }
-
-    .paper-stack::before {
-      content: "";
-      position: absolute;
-      inset: 5px -3px -5px 4px;
-      background: var(--blush);
-      border-radius: var(--radius-lg);
-      transform: rotate(-1.2deg);
-      box-shadow: 0 6px 14px rgba(79, 12, 23, 0.08);
-      z-index: 0;
-    }
-
-    .paper-stack.alt::before {
-      background: var(--ivory-warm);
-      transform: rotate(1.3deg);
-      inset: 6px 4px -4px -3px;
-    }
-
-    .paper-card {
-      position: relative;
-      z-index: 1;
-      background: var(--paper-white);
-      border-radius: var(--radius-lg);
-      padding: 22px 18px;
-      box-shadow: var(--shadow-paper);
-      border: 1px solid rgba(184, 146, 90, 0.22);
-      overflow: hidden;
-    }
-
-    .paper-card.ivory {
-      background: var(--ivory);
-    }
-
-    .paper-card.deep-red {
-      background: linear-gradient(160deg, var(--red-deep) 0%, var(--red-dark) 100%);
-      color: var(--ivory);
-      border-color: rgba(220, 193, 147, 0.35);
-    }
-
-    /* Decorative inner dashed hairline */
-    .inner-frame {
-      border: 1px solid rgba(184, 146, 90, 0.38);
-      border-radius: 15px;
-      padding: 20px 14px 18px;
-      position: relative;
     }
 
     /* Hero section */
@@ -584,100 +572,58 @@
       margin-top: 6px;
     }
 
-    /* RSVP Form */
-    .form-group {
-      margin-bottom: 13px;
+    /* Warm closing note card */
+    .paper-stack {
+      position: relative;
+      margin-top: 22px;
     }
 
-    .form-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .text-input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid rgba(107, 18, 32, 0.22);
-      background: var(--ivory);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .text-input:focus {
-      border-color: var(--red-mid);
-      box-shadow: 0 0 0 3px rgba(139, 30, 46, 0.12);
-    }
-
-    .choice-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-
-    .choice-btn {
-      padding: 11px 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(107, 18, 32, 0.22);
-      background: var(--ivory);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .choice-btn.active {
-      background: var(--red-deep);
-      color: var(--ivory);
-      border-color: var(--red-deep);
-      box-shadow: 0 4px 12px rgba(107, 18, 32, 0.22);
-    }
-
-    .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-radius: 12px;
-      border: 1px solid rgba(107, 18, 32, 0.22);
-      background: var(--ivory);
-      padding: 5px 8px;
-    }
-
-    .stepper-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: none;
+    .paper-stack::before {
+      content: "";
+      position: absolute;
+      inset: 5px -3px -5px 4px;
       background: var(--blush);
-      color: var(--red-deep);
-      font-size: 18px;
-      font-weight: 600;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
+      border-radius: var(--radius-lg);
+      transform: rotate(-1.2deg);
+      box-shadow: 0 6px 14px rgba(79, 12, 23, 0.08);
+      z-index: 0;
     }
 
-    .stepper-val {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--red-deep);
-      min-width: 40px;
+    .closing-card {
+      position: relative;
+      z-index: 1;
+      background: var(--paper-white);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-paper);
+      border: 1px solid rgba(184, 146, 90, 0.24);
       text-align: center;
     }
 
+    .closing-card .inner-frame {
+      border: 1px solid rgba(184, 146, 90, 0.36);
+      border-radius: 14px;
+      padding: 16px 14px;
+    }
+
+    .closing-script {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--red-deep);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .closing-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Buttons */
     .btn-primary,
-    .btn-whatsapp,
     .btn-secondary {
       display: flex;
       align-items: center;
@@ -696,7 +642,6 @@
     }
 
     .btn-primary:active,
-    .btn-whatsapp:active,
     .btn-secondary:active {
       transform: scale(0.98);
     }
@@ -705,13 +650,6 @@
       background: linear-gradient(155deg, var(--red-mid) 0%, var(--red-deep) 100%);
       color: var(--ivory);
       box-shadow: 0 6px 16px rgba(107, 18, 32, 0.24);
-      margin-bottom: 9px;
-    }
-
-    .btn-whatsapp {
-      background: #1f6f4a;
-      color: #fff;
-      box-shadow: 0 5px 14px rgba(31, 111, 74, 0.22);
     }
 
     .btn-secondary {
@@ -720,161 +658,12 @@
       border: 1px solid rgba(107, 18, 32, 0.24);
     }
 
-    .btn-primary:disabled,
-    .btn-whatsapp:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .status-box {
-      margin-top: 12px;
-      padding: 11px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      line-height: 1.45;
-      display: none;
-    }
-
-    .status-box.show {
-      display: block;
-    }
-
-    .status-box.ok {
-      background: #e9f6ee;
-      border: 1px solid #96cfa9;
-      color: #164f2f;
-    }
-
-    .status-box.err {
-      background: #fdeceb;
-      border: 1px solid #e4a3a0;
-      color: #7b1d1d;
-    }
-
-    .status-box.info {
-      background: var(--ivory-warm);
-      border: 1px solid rgba(184, 146, 90, 0.45);
-      color: var(--ink);
-    }
-
-    .wa-link-panel {
-      margin-top: 10px;
-      display: none;
-    }
-
-    .wa-link-panel.show {
-      display: block;
-    }
-
     /* Footer */
     .invite-footer {
       text-align: center;
       margin-top: 22px;
       font-size: 11px;
       color: var(--ink-muted);
-    }
-
-    .host-toggle-btn {
-      margin-top: 10px;
-      background: none;
-      border: none;
-      color: var(--red-mid);
-      font-size: 11px;
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-    }
-
-    /* Private host view */
-    .hidden {
-      display: none !important;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 14px 0;
-    }
-
-    .stat-tile {
-      background: var(--ivory);
-      border: 1px solid rgba(184, 146, 90, 0.3);
-      border-radius: 13px;
-      padding: 12px 6px;
-      text-align: center;
-    }
-
-    .stat-num {
-      display: block;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1;
-      color: var(--red-deep);
-    }
-
-    .stat-lbl {
-      display: block;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-top: 4px;
-    }
-
-    .guest-table-wrap {
-      max-height: 280px;
-      overflow-y: auto;
-      border: 1px solid rgba(184, 146, 90, 0.28);
-      border-radius: 12px;
-      background: var(--paper-white);
-    }
-
-    .guest-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-
-    .guest-table th {
-      position: sticky;
-      top: 0;
-      background: var(--blush);
-      color: var(--red-deep);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 8px 9px;
-      text-align: left;
-    }
-
-    .guest-table td {
-      padding: 8px 9px;
-      border-top: 1px solid rgba(107, 18, 32, 0.08);
-      vertical-align: middle;
-    }
-
-    .badge-yes {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #e9f6ee;
-      color: #164f2f;
-      font-size: 10px;
-      font-weight: 600;
-    }
-
-    .badge-no {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #fdeceb;
-      color: #7b1d1d;
-      font-size: 10px;
-      font-weight: 600;
     }
 
     /* Fixed Envelope Cover */
@@ -1088,6 +877,12 @@
       animation: gentlePulse 2s ease-in-out infinite;
     }
 
+    .cover-music-note {
+      margin-top: 8px;
+      font-size: 11px;
+      color: rgba(251, 246, 238, 0.72);
+    }
+
     @keyframes gentlePulse {
       0%, 100% { opacity: 0.72; transform: translateY(0); }
       50% { opacity: 1; transform: translateY(-2px); }
@@ -1189,10 +984,26 @@
   <!-- Falling petals container -->
   <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
 
+  <!-- Floating Music Toggle Button -->
+  <button class="music-toggle muted" id="musicToggleBtn" type="button" aria-label="Play wedding tune" title="Play / Pause music">
+    <!-- Speaker ON icon -->
+    <svg id="iconSoundOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+    <!-- Speaker MUTED icon -->
+    <svg id="iconSoundOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
   <!-- Fixed Sealed Envelope Cover -->
   <div class="envelope-cover" id="envelopeCover" role="dialog" aria-modal="true" aria-label="Wedding invitation cover">
     <div class="cover-caption">You are warmly invited</div>
-    <button class="envelope-btn" id="openEnvelopeBtn" type="button" aria-label="Tap to open wedding invitation">
+    <button class="envelope-btn" id="openEnvelopeBtn" type="button" aria-label="Tap to open wedding invitation with music">
       <div class="env-shadow"></div>
       <div class="env-back"></div>
       <div class="env-letter paper-grain">
@@ -1219,6 +1030,7 @@
       <div class="wax-seal">U&amp;M</div>
     </button>
     <div class="cover-tap-prompt">Tap envelope to open</div>
+    <div class="cover-music-note">Plays a soft wedding melody</div>
   </div>
 
   <!-- Calendar Picker Modal -->
@@ -1233,7 +1045,6 @@
           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Upwan%20Prabhakar%20%26%20Madhu%20Kumari%20Wedding&dates=20270303T103000Z/20270303T163000Z&details=Wedding%20celebration%20of%20Upwan%20Prabhakar%20%26%20Madhu%20Kumari.%204%3A00%20PM%20onwards.&location=Prabhakar%27s%20Home%2C%20Runni%20Saidpur"
           target="_blank"
           rel="noopener noreferrer"
-          style="margin-bottom:0;"
         >Add to Google Calendar</a>
         <button class="btn-secondary" id="downloadIcsBtn" type="button">Download .ics file</button>
       </div>
@@ -1246,8 +1057,7 @@
     <div class="bg-cut-top" aria-hidden="true"></div>
     <div class="bg-cut-blush" aria-hidden="true"></div>
 
-    <!-- GUEST INVITE VIEW -->
-    <div class="content-layer" id="inviteView">
+    <div class="content-layer">
       <div class="hero-wrap">
         <div class="hero-top-badge">Together with our families</div>
 
@@ -1261,7 +1071,6 @@
             <ellipse cx="176" cy="24" rx="11" ry="4.5" transform="rotate(24 176 24)" fill="#f3d5d2" stroke="#8b1e2e" stroke-width="0.9"/>
             <ellipse cx="75" cy="26" rx="9" ry="4" transform="rotate(-12 75 26)" fill="#e3b2b0" stroke="#6b1220" stroke-width="0.8"/>
             <ellipse cx="145" cy="26" rx="9" ry="4" transform="rotate(12 145 26)" fill="#e3b2b0" stroke="#6b1220" stroke-width="0.8"/>
-            <!-- Center blossom -->
             <g transform="translate(110 26)">
               <path d="M0 -18 C6 -12, 8 -5, 0 0 C-8 -5, -6 -12, 0 -18Z" fill="#8b1e2e"/>
               <path d="M17 -6 C13 1, 6 5, 0 0 C3 -8, 10 -10, 17 -6Z" fill="#f3d5d2" stroke="#6b1220" stroke-width="0.9"/>
@@ -1434,158 +1243,98 @@
         <div class="swipe-hint">Swipe cards to view all events</div>
       </section>
 
-      <!-- RSVP Section -->
-      <div class="section-head" id="rsvpSection">
-        <div class="eyebrow">Kindly Respond</div>
-        <h2 class="section-title">RSVP</h2>
-        <div class="divider-floral" aria-hidden="true">
-          <span></span>
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
-            <circle cx="10" cy="4" r="3" fill="#8b1e2e"/>
-            <circle cx="16" cy="10" r="3" fill="#e3b2b0"/>
-            <circle cx="10" cy="16" r="3" fill="#8b1e2e"/>
-            <circle cx="4" cy="10" r="3" fill="#e3b2b0"/>
-            <circle cx="10" cy="10" r="2.2" fill="#b8925a"/>
-          </svg>
-          <span></span>
-        </div>
-      </div>
-
-      <div class="paper-stack alt">
-        <section class="paper-card paper-grain">
+      <!-- Warm Closing Note -->
+      <div class="paper-stack">
+        <section class="closing-card paper-grain">
           <div class="inner-frame">
-            <form id="rsvpForm" novalidate>
-              <div class="form-group">
-                <label class="form-label" for="guestName">Full Name</label>
-                <input class="text-input" id="guestName" type="text" placeholder="e.g. Rohan Verma" autocomplete="name" required />
-              </div>
-
-              <div class="form-group">
-                <span class="form-label">Will you attend?</span>
-                <div class="choice-row">
-                  <button class="choice-btn active" id="attendYesBtn" type="button">Yes, attending</button>
-                  <button class="choice-btn" id="attendNoBtn" type="button">Sorry, can't</button>
-                </div>
-              </div>
-
-              <div class="form-group" id="guestCountGroup">
-                <span class="form-label">Head Count (including you)</span>
-                <div class="stepper">
-                  <button class="stepper-btn" id="decGuestBtn" type="button" aria-label="Decrease guests">−</button>
-                  <span class="stepper-val" id="guestCountDisplay">1</span>
-                  <button class="stepper-btn" id="incGuestBtn" type="button" aria-label="Increase guests">+</button>
-                </div>
-              </div>
-
-              <button class="btn-primary" id="saveRsvpBtn" type="submit">Save RSVP</button>
-              <button class="btn-whatsapp" id="rsvpWhatsappBtn" type="button">Save &amp; Reply on WhatsApp</button>
-
-              <p style="font-size:11px; color:var(--ink-muted); text-align:center; margin-top:8px;">
-                Submitting again with the same name replaces your earlier reply.
-              </p>
-
-              <div class="status-box" id="rsvpStatus" role="status" aria-live="polite"></div>
-
-              <div class="wa-link-panel" id="waLinkPanel">
-                <a class="btn-whatsapp" id="waDirectLink" href="https://wa.me/919036148474" target="_blank" rel="noopener noreferrer">
-                  Tap to open WhatsApp →
-                </a>
-              </div>
-            </form>
+            <p class="closing-script">Your presence &amp; blessings mean the world to us</p>
+            <p class="closing-sub">Prabhakar's Home, Runni Saidpur · 1st to 3rd March 2027</p>
           </div>
         </section>
       </div>
 
       <footer class="invite-footer">
         <div>With love, Upwan Prabhakar &amp; Madhu Kumari</div>
-        <button class="host-toggle-btn" id="openPrivateBtn" type="button">Host view (private)</button>
       </footer>
-    </div>
-
-    <!-- PRIVATE HOST VIEW (#private) -->
-    <div class="content-layer hidden" id="privateView">
-      <div class="hero-wrap" style="padding-top:16px;">
-        <div class="hero-top-badge">Private Host Page</div>
-      </div>
-
-      <div class="paper-stack" style="margin-top:12px;">
-        <section class="paper-card paper-grain">
-          <div class="inner-frame">
-            <div style="text-align:center; margin-bottom:14px;">
-              <div class="eyebrow">Upwan &amp; Madhu</div>
-              <h2 class="section-title" style="margin-top:2px;">Total Guests</h2>
-              <p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">
-                Password is checked by Google Apps Script before showing counts.
-              </p>
-            </div>
-
-            <form id="hostAuthForm" novalidate>
-              <div class="form-group">
-                <label class="form-label" for="hostPassword">Host Password</label>
-                <input class="text-input" id="hostPassword" type="password" placeholder="Enter host password" autocomplete="current-password" required />
-              </div>
-              <button class="btn-primary" id="unlockStatsBtn" type="submit" style="margin-bottom:0;">View Guest Count</button>
-            </form>
-
-            <div class="status-box" id="hostStatus" role="status" aria-live="polite"></div>
-
-            <div id="hostDashboard" class="hidden">
-              <div class="stats-grid">
-                <div class="stat-tile">
-                  <span class="stat-num" id="statTotalGuests">0</span>
-                  <span class="stat-lbl">Total Guests</span>
-                </div>
-                <div class="stat-tile">
-                  <span class="stat-num" id="statYesCount">0</span>
-                  <span class="stat-lbl">Yes</span>
-                </div>
-                <div class="stat-tile">
-                  <span class="stat-num" id="statNoCount">0</span>
-                  <span class="stat-lbl">No</span>
-                </div>
-              </div>
-
-              <div class="guest-table-wrap">
-                <table class="guest-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Status</th>
-                      <th style="text-align:right;">Guests</th>
-                    </tr>
-                  </thead>
-                  <tbody id="guestTableBody">
-                    <tr><td colspan="3" style="text-align:center; color:var(--ink-muted); padding:14px;">No replies yet.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <button class="btn-secondary" id="backToInviteBtn" type="button" style="margin-top:14px;">← Back to Invite</button>
-          </div>
-        </section>
-      </div>
     </div>
   </main>
 
-  <script>
-    /* =====================================================================
-       SETUP: Paste your deployed Google Apps Script Web App URL below.
-       (Ends with /exec)
-    ===================================================================== */
-    const SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
-    const WHATSAPP_NUMBER = "919036148474";
+  <!-- Wedding Music Audio Tag: place your MP3 file named "wedding-music.mp3" in the same folder as index.html -->
+  <audio id="weddingAudio" loop preload="auto">
+    <source src="wedding-music.mp3" type="audio/mpeg" />
+  </audio>
 
-    function isScriptConfigured() {
-      return (
-        typeof SCRIPT_URL === "string" &&
-        SCRIPT_URL.startsWith("https://script.google.com/") &&
-        !SCRIPT_URL.includes("PASTE_YOUR_APPS_SCRIPT_URL_HERE")
+  <script>
+    /* ---------------------------------------------------------------------
+       1. Wedding Music (<audio> tag controller)
+          Put your song in the same folder as index.html named "wedding-music.mp3"
+          (or change the src attribute in the <audio> tag above).
+    --------------------------------------------------------------------- */
+    const weddingAudio = document.getElementById("weddingAudio");
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const iconSoundOn = document.getElementById("iconSoundOn");
+    const iconSoundOff = document.getElementById("iconSoundOff");
+
+    let isMusicPlaying = false;
+
+    function updateMusicUI() {
+      musicToggleBtn.classList.toggle("playing", isMusicPlaying);
+      musicToggleBtn.classList.toggle("muted", !isMusicPlaying);
+      musicToggleBtn.setAttribute(
+        "aria-label",
+        isMusicPlaying ? "Pause wedding music" : "Play wedding music"
       );
+      iconSoundOn.style.display = isMusicPlaying ? "block" : "none";
+      iconSoundOff.style.display = isMusicPlaying ? "none" : "block";
     }
 
+    function startMusic() {
+      if (!weddingAudio) return;
+      weddingAudio.volume = 0.65;
+      const playPromise = weddingAudio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            isMusicPlaying = true;
+            updateMusicUI();
+          })
+          .catch(() => {
+            isMusicPlaying = false;
+            updateMusicUI();
+          });
+      } else {
+        isMusicPlaying = !weddingAudio.paused;
+        updateMusicUI();
+      }
+    }
+
+    function stopMusic() {
+      if (!weddingAudio) return;
+      weddingAudio.pause();
+      isMusicPlaying = false;
+      updateMusicUI();
+    }
+
+    weddingAudio.addEventListener("play", () => {
+      isMusicPlaying = true;
+      updateMusicUI();
+    });
+
+    weddingAudio.addEventListener("pause", () => {
+      isMusicPlaying = false;
+      updateMusicUI();
+    });
+
+    musicToggleBtn.addEventListener("click", () => {
+      if (isMusicPlaying) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    });
+
     /* ---------------------------------------------------------------------
-       1. Envelope Cover + Falling Petals
+       2. Envelope Cover + Falling Petals
     --------------------------------------------------------------------- */
     const envelopeCover = document.getElementById("envelopeCover");
     const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");
@@ -1624,6 +1373,7 @@
     function openCover() {
       if (coverOpened) return;
       coverOpened = true;
+      startMusic();
       envelopeCover.classList.add("opening");
       spawnPetals(28);
       setTimeout(() => {
@@ -1635,7 +1385,7 @@
     openEnvelopeBtn.addEventListener("click", openCover);
 
     /* ---------------------------------------------------------------------
-       2. Date Modal (.ics download + Google Calendar)
+       3. Date Modal (.ics download + Google Calendar)
     --------------------------------------------------------------------- */
     const datePillBtn = document.getElementById("datePillBtn");
     const calendarModal = document.getElementById("calendarModal");
@@ -1685,7 +1435,7 @@
     });
 
     /* ---------------------------------------------------------------------
-       3. Swipe Event Cards + Dots + Arrow Buttons
+       4. Swipe Event Cards + Dots + Arrow Buttons
     --------------------------------------------------------------------- */
     const eventsTrack = document.getElementById("eventsTrack");
     const slides = Array.from(eventsTrack.querySelectorAll(".event-slide"));
@@ -1726,278 +1476,6 @@
       });
       updateActiveDot(closestIdx);
     }, { passive: true });
-
-    /* ---------------------------------------------------------------------
-       4. RSVP Form (Real CORS POST to Google Apps Script, NEVER no-cors)
-    --------------------------------------------------------------------- */
-    const rsvpForm = document.getElementById("rsvpForm");
-    const guestNameInput = document.getElementById("guestName");
-    const attendYesBtn = document.getElementById("attendYesBtn");
-    const attendNoBtn = document.getElementById("attendNoBtn");
-    const guestCountGroup = document.getElementById("guestCountGroup");
-    const decGuestBtn = document.getElementById("decGuestBtn");
-    const incGuestBtn = document.getElementById("incGuestBtn");
-    const guestCountDisplay = document.getElementById("guestCountDisplay");
-    const saveRsvpBtn = document.getElementById("saveRsvpBtn");
-    const rsvpWhatsappBtn = document.getElementById("rsvpWhatsappBtn");
-    const rsvpStatus = document.getElementById("rsvpStatus");
-    const waLinkPanel = document.getElementById("waLinkPanel");
-    const waDirectLink = document.getElementById("waDirectLink");
-
-    let attending = "Yes";
-    let guestCount = 1;
-
-    function setAttending(value) {
-      attending = value;
-      attendYesBtn.classList.toggle("active", value === "Yes");
-      attendNoBtn.classList.toggle("active", value === "No");
-      if (value === "Yes") {
-        guestCountGroup.classList.remove("hidden");
-        if (guestCount < 1) guestCount = 1;
-        guestCountDisplay.textContent = String(guestCount);
-      } else {
-        guestCountGroup.classList.add("hidden");
-      }
-    }
-
-    attendYesBtn.addEventListener("click", () => setAttending("Yes"));
-    attendNoBtn.addEventListener("click", () => setAttending("No"));
-
-    decGuestBtn.addEventListener("click", () => {
-      guestCount = Math.max(1, guestCount - 1);
-      guestCountDisplay.textContent = String(guestCount);
-    });
-
-    incGuestBtn.addEventListener("click", () => {
-      guestCount = Math.min(20, guestCount + 1);
-      guestCountDisplay.textContent = String(guestCount);
-    });
-
-    function showStatus(el, kind, msg) {
-      el.className = "status-box show " + kind;
-      el.textContent = msg;
-    }
-
-    function buildWhatsAppUrl(name, status, count) {
-      const text =
-        status === "Yes"
-          ? "Hi! RSVP from " + name + ": Yes, attending (" + count + (count === 1 ? " guest" : " guests") + ") for Upwan & Madhu's wedding on 3rd March 2027."
-          : "Hi! RSVP from " + name + ": Sorry, won't be able to attend Upwan & Madhu's wedding on 3rd March 2027.";
-      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
-    }
-
-    async function submitRsvp(showWaAfterSave) {
-      waLinkPanel.classList.remove("show");
-      const name = guestNameInput.value.trim();
-      if (!name) {
-        showStatus(rsvpStatus, "err", "Please enter your name first.");
-        guestNameInput.focus();
-        return;
-      }
-
-      const finalGuests = attending === "Yes" ? guestCount : 0;
-
-      if (!isScriptConfigured()) {
-        showStatus(
-          rsvpStatus,
-          "err",
-          "Not saved: connect your Google Sheet Apps Script URL inside index.html first."
-        );
-        return;
-      }
-
-      saveRsvpBtn.disabled = true;
-      rsvpWhatsappBtn.disabled = true;
-      showStatus(rsvpStatus, "info", "Saving your reply to the guest sheet...");
-
-      try {
-        // Using text/plain avoids CORS preflight OPTIONS while still reading the real JSON response (never no-cors).
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "rsvp",
-            name: name,
-            attending: attending,
-            guests: finalGuests
-          })
-        });
-
-        if (!res.ok) {
-          throw new Error("Server returned status " + res.status);
-        }
-
-        const data = await res.json();
-        if (!data || data.ok !== true || data.saved !== true) {
-          throw new Error((data && data.error) || "Sheet did not confirm save.");
-        }
-
-        const msg = data.updated
-          ? "Saved! Updated your previous reply for " + name + "."
-          : "Saved! Thank you, " + name + ". Your reply is recorded.";
-        showStatus(rsvpStatus, "ok", msg);
-
-        if (showWaAfterSave) {
-          waDirectLink.href = buildWhatsAppUrl(name, attending, finalGuests);
-          waLinkPanel.classList.add("show");
-        }
-      } catch (err) {
-        showStatus(
-          rsvpStatus,
-          "err",
-          "Could not confirm save (" + (err && err.message ? err.message : "network error") + "). Please try again."
-        );
-      } finally {
-        saveRsvpBtn.disabled = false;
-        rsvpWhatsappBtn.disabled = false;
-      }
-    }
-
-    rsvpForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      submitRsvp(false);
-    });
-
-    rsvpWhatsappBtn.addEventListener("click", () => {
-      submitRsvp(true);
-    });
-
-    /* ---------------------------------------------------------------------
-       5. Private Host Page (#private) — Apps Script checks password first
-    --------------------------------------------------------------------- */
-    const inviteView = document.getElementById("inviteView");
-    const privateView = document.getElementById("privateView");
-    const openPrivateBtn = document.getElementById("openPrivateBtn");
-    const backToInviteBtn = document.getElementById("backToInviteBtn");
-    const hostAuthForm = document.getElementById("hostAuthForm");
-    const hostPasswordInput = document.getElementById("hostPassword");
-    const unlockStatsBtn = document.getElementById("unlockStatsBtn");
-    const hostStatus = document.getElementById("hostStatus");
-    const hostDashboard = document.getElementById("hostDashboard");
-    const statTotalGuests = document.getElementById("statTotalGuests");
-    const statYesCount = document.getElementById("statYesCount");
-    const statNoCount = document.getElementById("statNoCount");
-    const guestTableBody = document.getElementById("guestTableBody");
-
-    function applyRoute() {
-      const isPrivate = window.location.hash === "#private";
-      if (isPrivate) {
-        envelopeCover.classList.add("dismissed");
-        document.body.classList.remove("cover-locked");
-        inviteView.classList.add("hidden");
-        privateView.classList.remove("hidden");
-      } else {
-        privateView.classList.add("hidden");
-        inviteView.classList.remove("hidden");
-      }
-    }
-
-    openPrivateBtn.addEventListener("click", () => {
-      window.location.hash = "#private";
-      applyRoute();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    backToInviteBtn.addEventListener("click", () => {
-      window.location.hash = "";
-      applyRoute();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    window.addEventListener("hashchange", applyRoute);
-    applyRoute();
-
-    hostAuthForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      hostDashboard.classList.add("hidden");
-
-      const password = hostPasswordInput.value;
-      if (!password) {
-        showStatus(hostStatus, "err", "Please enter the host password.");
-        return;
-      }
-
-      if (!isScriptConfigured()) {
-        showStatus(
-          hostStatus,
-          "err",
-          "Connect your Google Sheet Apps Script URL inside index.html first."
-        );
-        return;
-      }
-
-      unlockStatsBtn.disabled = true;
-      showStatus(hostStatus, "info", "Checking password...");
-
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "stats", password: password })
-        });
-
-        if (!res.ok) {
-          throw new Error("Server returned status " + res.status);
-        }
-
-        const data = await res.json();
-        if (!data || data.ok !== true) {
-          throw new Error((data && data.error) || "Incorrect password.");
-        }
-
-        statTotalGuests.textContent = String(Number(data.totalGuests) || 0);
-        statYesCount.textContent = String(Number(data.yesCount) || 0);
-        statNoCount.textContent = String(Number(data.noCount) || 0);
-
-        const entries = Array.isArray(data.entries) ? data.entries : [];
-        guestTableBody.innerHTML = "";
-        if (entries.length === 0) {
-          const tr = document.createElement("tr");
-          const td = document.createElement("td");
-          td.colSpan = 3;
-          td.style.textAlign = "center";
-          td.style.color = "var(--ink-muted)";
-          td.style.padding = "14px";
-          td.textContent = "No replies yet.";
-          tr.appendChild(td);
-          guestTableBody.appendChild(tr);
-        } else {
-          entries.forEach((row) => {
-            const tr = document.createElement("tr");
-
-            const tdName = document.createElement("td");
-            tdName.textContent = row.name || "";
-
-            const tdStatus = document.createElement("td");
-            const badge = document.createElement("span");
-            const isYes = String(row.attending || "").toLowerCase() === "yes";
-            badge.className = isYes ? "badge-yes" : "badge-no";
-            badge.textContent = isYes ? "Yes" : "No";
-            tdStatus.appendChild(badge);
-
-            const tdGuests = document.createElement("td");
-            tdGuests.style.textAlign = "right";
-            tdGuests.textContent = String(Number(row.guests) || 0);
-
-            tr.appendChild(tdName);
-            tr.appendChild(tdStatus);
-            tr.appendChild(tdGuests);
-            guestTableBody.appendChild(tr);
-          });
-        }
-
-        showStatus(hostStatus, "ok", "Unlocked. Showing latest guest counts.");
-        hostDashboard.classList.remove("hidden");
-      } catch (err) {
-        showStatus(
-          hostStatus,
-          "err",
-          (err && err.message) || "Could not unlock guest count."
-        );
-      } finally {
-        unlockStatsBtn.disabled = false;
-      }
-    });
   </script>
 </body>
 </html>
