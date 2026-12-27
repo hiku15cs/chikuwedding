@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>Upwan Prabhakar &amp; Madhu Kumari — Wedding Invite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red-deep: #6b1220;
+      --red-mid: #8b1e2e;
+      --red-dark: #4f0c17;
+      --ivory: #fbf6ee;
+      --ivory-warm: #f3e9db;
+      --paper-white: #fffdf9;
+      --blush: #f3d5d2;
+      --blush-deep: #e3b2b0;
+      --gold: #b8925a;
+      --gold-light: #dcc193;
+      --ink: #3c161c;
+      --ink-muted: #764c52;
+      --shadow-paper: 0 10px 24px rgba(79, 12, 23, 0.14), 0 2px 6px rgba(79, 12, 23, 0.08);
+      --shadow-soft: 0 6px 16px rgba(79, 12, 23, 0.1);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #ead8d2;
+    }
+
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 253, 249, 0.65), transparent 46%),
+        radial-gradient(circle at 86% 88%, rgba(139, 30, 46, 0.14), transparent 42%),
+        linear-gradient(175deg, #f1dfda 0%, #e7cbc7 52%, #dfc0be 100%);
+      overflow-x: hidden;
+    }
+
+    body.cover-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Subtle paper grain overlay */
+    .paper-grain {
+      background-image:
+        radial-gradient(rgba(107, 18, 32, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(184, 146, 90, 0.03) 1px, transparent 0);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
+    }
+
+    /* Phone container capped at 360px */
+    .phone-shell {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px 14px 36px;
+      background:
+        linear-gradient(180deg, rgba(251, 246, 238, 0.96) 0%, rgba(247, 235, 228, 0.96) 55%, rgba(243, 213, 210, 0.92) 100%);
+      box-shadow: 0 20px 55px rgba(79, 12, 23, 0.2);
+      overflow: hidden;
+    }
+
+    /* Layered cut-paper background accents */
+    .bg-cut-top {
+      position: absolute;
+      top: -36px;
+      left: -24px;
+      right: -24px;
+      height: 180px;
+      background: linear-gradient(160deg, var(--red-deep) 0%, var(--red-mid) 100%);
+      border-radius: 0 0 48% 52% / 0 0 38px 38px;
+      box-shadow: 0 10px 22px rgba(79, 12, 23, 0.2);
+      z-index: 0;
+    }
+
+    .bg-cut-blush {
+      position: absolute;
+      top: 18px;
+      left: -18px;
+      right: -18px;
+      height: 140px;
+      background: var(--blush);
+      border-radius: 0 0 50% 50% / 0 0 34px 34px;
+      opacity: 0.3;
+      transform: rotate(-1.5deg);
+      z-index: 0;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Typography */
+    .serif {
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red-mid);
+    }
+
+    /* Layered cut-paper card wrapper */
+    .paper-stack {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .paper-stack::before {
+      content: "";
+      position: absolute;
+      inset: 5px -3px -5px 4px;
+      background: var(--blush);
+      border-radius: var(--radius-lg);
+      transform: rotate(-1.2deg);
+      box-shadow: 0 6px 14px rgba(79, 12, 23, 0.08);
+      z-index: 0;
+    }
+
+    .paper-stack.alt::before {
+      background: var(--ivory-warm);
+      transform: rotate(1.3deg);
+      inset: 6px 4px -4px -3px;
+    }
+
+    .paper-card {
+      position: relative;
+      z-index: 1;
+      background: var(--paper-white);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-paper);
+      border: 1px solid rgba(184, 146, 90, 0.22);
+      overflow: hidden;
+    }
+
+    .paper-card.ivory {
+      background: var(--ivory);
+    }
+
+    .paper-card.deep-red {
+      background: linear-gradient(160deg, var(--red-deep) 0%, var(--red-dark) 100%);
+      color: var(--ivory);
+      border-color: rgba(220, 193, 147, 0.35);
+    }
+
+    /* Decorative inner dashed hairline */
+    .inner-frame {
+      border: 1px solid rgba(184, 146, 90, 0.38);
+      border-radius: 15px;
+      padding: 20px 14px 18px;
+      position: relative;
+    }
+
+    /* Hero section */
+    .hero-top-badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(251, 246, 238, 0.14);
+      border: 1px solid rgba(251, 246, 238, 0.32);
+      color: var(--ivory);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .hero-wrap {
+      text-align: center;
+      padding-top: 10px;
+    }
+
+    .hero-arch {
+      position: relative;
+      border-radius: 165px 165px 22px 22px;
+      padding: 36px 16px 26px;
+      background: var(--paper-white);
+      box-shadow: var(--shadow-paper);
+      border: 1px solid rgba(184, 146, 90, 0.28);
+      overflow: hidden;
+    }
+
+    .hero-arch::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 158px 158px 16px 16px;
+      border: 1px solid rgba(184, 146, 90, 0.42);
+      pointer-events: none;
+    }
+
+    .floral-corner {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floral-top {
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 210px;
+      height: 72px;
+    }
+
+    .floral-bottom-left {
+      bottom: -8px;
+      left: -8px;
+      width: 84px;
+      height: 84px;
+    }
+
+    .floral-bottom-right {
+      bottom: -8px;
+      right: -8px;
+      width: 84px;
+      height: 84px;
+      transform: scaleX(-1);
+    }
+
+    .couple-names {
+      position: relative;
+      z-index: 2;
+      margin: 26px 0 8px;
+    }
+
+    .couple-names .name-line {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 0.98;
+      color: var(--red-deep);
+      letter-spacing: -0.01em;
+    }
+
+    .couple-names .amp {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--gold);
+      margin: 4px 0;
+    }
+
+    .hero-invite-copy {
+      position: relative;
+      z-index: 2;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin: 10px auto 18px;
+      max-width: 240px;
+    }
+
+    /* Interactive Date & Venue buttons */
+    .quick-pill {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 14px;
+      margin-top: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(107, 18, 32, 0.16);
+      background: var(--ivory);
+      color: var(--ink);
+      text-decoration: none;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(79, 12, 23, 0.06);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .quick-pill:active {
+      transform: scale(0.98);
+      border-color: var(--red-mid);
+    }
+
+    .quick-pill-icon {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--blush);
+      color: var(--red-deep);
+      display: grid;
+      place-items: center;
+    }
+
+    .quick-pill-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .quick-pill-label {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .quick-pill-value {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--red-deep);
+    }
+
+    .quick-pill-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .quick-pill-chevron {
+      flex-shrink: 0;
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* Section Header */
+    .section-head {
+      text-align: center;
+      margin: 26px 0 12px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--red-deep);
+      line-height: 1.1;
+      margin-top: 3px;
+    }
+
+    .divider-floral {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 6px auto 0;
+      width: 170px;
+    }
+
+    .divider-floral span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    /* Swipeable Event Cards */
+    .events-viewport {
+      position: relative;
+      margin: 0 -14px;
+      padding: 6px 14px 12px;
+    }
+
+    .events-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .events-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .event-slide {
+      flex: 0 0 88%;
+      scroll-snap-align: center;
+      position: relative;
+    }
+
+    .event-slide::before {
+      content: "";
+      position: absolute;
+      inset: 5px -2px -4px 4px;
+      border-radius: 20px;
+      background: var(--blush);
+      transform: rotate(-1.4deg);
+      z-index: 0;
+    }
+
+    .event-slide:nth-child(2)::before {
+      background: #f5e2c8;
+      transform: rotate(1.4deg);
+    }
+
+    .event-slide:nth-child(3)::before {
+      background: #e6bfc2;
+      transform: rotate(-1deg);
+    }
+
+    .event-card {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      background: var(--paper-white);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(184, 146, 90, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 222px;
+    }
+
+    .event-card.wedding-card {
+      background: linear-gradient(160deg, var(--red-deep) 0%, #520d18 100%);
+      color: var(--ivory);
+      border-color: rgba(220, 193, 147, 0.4);
+    }
+
+    .event-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--blush);
+      color: var(--red-deep);
+      margin-bottom: 10px;
+    }
+
+    .wedding-card .event-tag {
+      background: rgba(251, 246, 238, 0.16);
+      color: var(--ivory);
+      border: 1px solid rgba(251, 246, 238, 0.25);
+    }
+
+    .event-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--red-deep);
+      margin-bottom: 8px;
+    }
+
+    .wedding-card .event-name {
+      color: var(--ivory);
+    }
+
+    .event-meta {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .wedding-card .event-meta {
+      color: rgba(251, 246, 238, 0.9);
+    }
+
+    .event-meta li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .event-meta .meta-dot {
+      color: var(--gold);
+      font-size: 12px;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+
+    .event-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(184, 146, 90, 0.42);
+      font-size: 11px;
+    }
+
+    .event-map-link {
+      color: var(--red-mid);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .wedding-card .event-map-link {
+      color: var(--gold-light);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 2px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(107, 18, 32, 0.25);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      width: 22px;
+      background: var(--red-deep);
+    }
+
+    .swipe-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(107, 18, 32, 0.22);
+      background: var(--paper-white);
+      color: var(--red-deep);
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* RSVP Form */
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(107, 18, 32, 0.22);
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--red-mid);
+      box-shadow: 0 0 0 3px rgba(139, 30, 46, 0.12);
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .choice-btn {
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(107, 18, 32, 0.22);
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn.active {
+      background: var(--red-deep);
+      color: var(--ivory);
+      border-color: var(--red-deep);
+      box-shadow: 0 4px 12px rgba(107, 18, 32, 0.22);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 12px;
+      border: 1px solid rgba(107, 18, 32, 0.22);
+      background: var(--ivory);
+      padding: 5px 8px;
+    }
+
+    .stepper-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: none;
+      background: var(--blush);
+      color: var(--red-deep);
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .stepper-val {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--red-deep);
+      min-width: 40px;
+      text-align: center;
+    }
+
+    .btn-primary,
+    .btn-whatsapp,
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active,
+    .btn-whatsapp:active,
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(155deg, var(--red-mid) 0%, var(--red-deep) 100%);
+      color: var(--ivory);
+      box-shadow: 0 6px 16px rgba(107, 18, 32, 0.24);
+      margin-bottom: 9px;
+    }
+
+    .btn-whatsapp {
+      background: #1f6f4a;
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(31, 111, 74, 0.22);
+    }
+
+    .btn-secondary {
+      background: var(--ivory);
+      color: var(--red-deep);
+      border: 1px solid rgba(107, 18, 32, 0.24);
+    }
+
+    .btn-primary:disabled,
+    .btn-whatsapp:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .status-box.show {
+      display: block;
+    }
+
+    .status-box.ok {
+      background: #e9f6ee;
+      border: 1px solid #96cfa9;
+      color: #164f2f;
+    }
+
+    .status-box.err {
+      background: #fdeceb;
+      border: 1px solid #e4a3a0;
+      color: #7b1d1d;
+    }
+
+    .status-box.info {
+      background: var(--ivory-warm);
+      border: 1px solid rgba(184, 146, 90, 0.45);
+      color: var(--ink);
+    }
+
+    .wa-link-panel {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .wa-link-panel.show {
+      display: block;
+    }
+
+    /* Footer */
+    .invite-footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .host-toggle-btn {
+      margin-top: 10px;
+      background: none;
+      border: none;
+      color: var(--red-mid);
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    /* Private host view */
+    .hidden {
+      display: none !important;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .stat-tile {
+      background: var(--ivory);
+      border: 1px solid rgba(184, 146, 90, 0.3);
+      border-radius: 13px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .stat-num {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--red-deep);
+    }
+
+    .stat-lbl {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .guest-table-wrap {
+      max-height: 280px;
+      overflow-y: auto;
+      border: 1px solid rgba(184, 146, 90, 0.28);
+      border-radius: 12px;
+      background: var(--paper-white);
+    }
+
+    .guest-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .guest-table th {
+      position: sticky;
+      top: 0;
+      background: var(--blush);
+      color: var(--red-deep);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 8px 9px;
+      text-align: left;
+    }
+
+    .guest-table td {
+      padding: 8px 9px;
+      border-top: 1px solid rgba(107, 18, 32, 0.08);
+      vertical-align: middle;
+    }
+
+    .badge-yes {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e9f6ee;
+      color: #164f2f;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .badge-no {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #fdeceb;
+      color: #7b1d1d;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* Fixed Envelope Cover */
+    .envelope-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(251, 246, 238, 0.24), transparent 55%),
+        linear-gradient(170deg, #5a0f1b 0%, #3d0912 100%);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .envelope-cover.dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-caption {
+      color: var(--ivory);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      opacity: 0.88;
+      text-align: center;
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: 288px;
+      height: 196px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      perspective: 950px;
+      padding: 0;
+    }
+
+    .env-shadow {
+      position: absolute;
+      inset: 14px -6px -12px 8px;
+      border-radius: 14px;
+      background: rgba(25, 4, 8, 0.42);
+      filter: blur(12px);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #8b1e2e 0%, #6b1220 100%);
+      border: 1px solid rgba(220, 193, 147, 0.3);
+      overflow: hidden;
+    }
+
+    /* Inner ivory invitation card peeking inside envelope */
+    .env-letter {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 14px;
+      bottom: 16px;
+      border-radius: 8px;
+      background: var(--ivory);
+      border: 1px solid rgba(184, 146, 90, 0.45);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+      z-index: 2;
+    }
+
+    .env-letter-names {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--red-deep);
+      line-height: 1.08;
+      text-align: center;
+    }
+
+    .env-letter-date {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* Side and bottom flaps creating sealed envelope pocket */
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .env-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #982537 0%, #731624 100%);
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 12px;
+    }
+
+    .env-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #a62a3d 0%, #7c1828 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 0 0 12px 12px;
+      filter: drop-shadow(0 -2px 5px rgba(45, 7, 13, 0.24));
+    }
+
+    /* Top triangular flap */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 112px;
+      z-index: 4;
+      transform-origin: top center;
+      transition: transform 0.72s cubic-bezier(0.32, 0.02, 0.22, 1);
+      backface-visibility: visible;
+    }
+
+    .env-flap-shape {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #b03144 0%, #7d1929 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-radius: 12px 12px 0 0;
+      filter: drop-shadow(0 5px 8px rgba(35, 5, 10, 0.3));
+    }
+
+    /* Drawn flower sprig on the envelope corner */
+    .env-flower {
+      position: absolute;
+      top: -18px;
+      right: -14px;
+      width: 78px;
+      height: 78px;
+      z-index: 5;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    /* Wax seal */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 102px;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 32% 30%, #e7c995 0%, #c19758 58%, #8f6834 100%);
+      border: 2px solid rgba(255, 246, 224, 0.65);
+      box-shadow: 0 5px 14px rgba(35, 5, 10, 0.45), inset 0 1px 4px rgba(255, 255, 255, 0.4);
+      z-index: 6;
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--red-dark);
+      letter-spacing: 0.02em;
+      transition: transform 0.38s ease, opacity 0.38s ease;
+    }
+
+    .envelope-cover.opening .wax-seal {
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+    }
+
+    .envelope-cover.opening .env-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+
+    .envelope-cover.opening .env-letter {
+      transform: translateY(-64px);
+    }
+
+    .envelope-cover.opening .env-flower {
+      opacity: 0;
+    }
+
+    .cover-tap-prompt {
+      margin-top: 26px;
+      color: var(--blush);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: gentlePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.72; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    /* Falling petals overlay */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -28px;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation-name: petalFall;
+      animation-timing-function: ease-in;
+      animation-fill-mode: forwards;
+    }
+
+    @keyframes petalFall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+      }
+      12% {
+        opacity: 0.92;
+      }
+      82% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift, 40px), 108vh, 0) rotate(var(--spin, 340deg));
+      }
+    }
+
+    /* Calendar Bottom Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(54, 10, 17, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 344px;
+      background: var(--ivory);
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 18px 40px rgba(35, 5, 10, 0.32);
+      border: 1px solid rgba(184, 146, 90, 0.35);
+      text-align: center;
+    }
+
+    .modal-sheet h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 25px;
+      color: var(--red-deep);
+      margin-bottom: 4px;
+    }
+
+    .modal-sheet p {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: grid;
+      gap: 9px;
+    }
+
+    .modal-cancel {
+      margin-top: 10px;
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 6px 12px;
+    }
+  </style>
+</head>
+<body class="cover-locked">
+  <!-- Falling petals container -->
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <!-- Fixed Sealed Envelope Cover -->
+  <div class="envelope-cover" id="envelopeCover" role="dialog" aria-modal="true" aria-label="Wedding invitation cover">
+    <div class="cover-caption">You are warmly invited</div>
+    <button class="envelope-btn" id="openEnvelopeBtn" type="button" aria-label="Tap to open wedding invitation">
+      <div class="env-shadow"></div>
+      <div class="env-back"></div>
+      <div class="env-letter paper-grain">
+        <div class="env-letter-names">Upwan &amp; Madhu</div>
+        <div class="env-letter-date">3 March 2027</div>
+      </div>
+      <div class="env-pocket"></div>
+      <div class="env-flap">
+        <div class="env-flap-shape"></div>
+      </div>
+      <svg class="env-flower" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M56 76 C60 58, 66 44, 78 30" stroke="#e9c89d" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="64" cy="54" rx="11" ry="5" transform="rotate(-35 64 54)" fill="#f3d5d2" fill-opacity="0.72" stroke="#dcc193" stroke-width="1"/>
+        <ellipse cx="75" cy="48" rx="10" ry="4.5" transform="rotate(24 75 48)" fill="#f3d5d2" fill-opacity="0.65" stroke="#dcc193" stroke-width="1"/>
+        <g transform="translate(76 28)">
+          <circle cx="0" cy="-9" r="7" fill="#fbf6ee" stroke="#c89b6e" stroke-width="1"/>
+          <circle cx="9" cy="-3" r="7" fill="#f3d5d2" stroke="#c89b6e" stroke-width="1"/>
+          <circle cx="5.5" cy="7.5" r="7" fill="#fbf6ee" stroke="#c89b6e" stroke-width="1"/>
+          <circle cx="-5.5" cy="7.5" r="7" fill="#f3d5d2" stroke="#c89b6e" stroke-width="1"/>
+          <circle cx="-9" cy="-3" r="7" fill="#fbf6ee" stroke="#c89b6e" stroke-width="1"/>
+          <circle cx="0" cy="0" r="4.5" fill="#b8925a"/>
+        </g>
+      </svg>
+      <div class="wax-seal">U&amp;M</div>
+    </button>
+    <div class="cover-tap-prompt">Tap envelope to open</div>
+  </div>
+
+  <!-- Calendar Picker Modal -->
+  <div class="modal-backdrop" id="calendarModal" role="dialog" aria-modal="true" aria-label="Add wedding date to calendar">
+    <div class="modal-sheet">
+      <h3>Save the Date</h3>
+      <p>Wednesday, 3 March 2027 · 4:00 PM onwards<br/>Prabhakar's Home, Runni Saidpur</p>
+      <div class="modal-actions">
+        <a
+          class="btn-primary"
+          id="googleCalLink"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Upwan%20Prabhakar%20%26%20Madhu%20Kumari%20Wedding&dates=20270303T103000Z/20270303T163000Z&details=Wedding%20celebration%20of%20Upwan%20Prabhakar%20%26%20Madhu%20Kumari.%204%3A00%20PM%20onwards.&location=Prabhakar%27s%20Home%2C%20Runni%20Saidpur"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="margin-bottom:0;"
+        >Add to Google Calendar</a>
+        <button class="btn-secondary" id="downloadIcsBtn" type="button">Download .ics file</button>
+      </div>
+      <button class="modal-cancel" id="closeCalendarModalBtn" type="button">Close</button>
+    </div>
+  </div>
+
+  <!-- Main 360px Phone Invite Shell -->
+  <main class="phone-shell paper-grain">
+    <div class="bg-cut-top" aria-hidden="true"></div>
+    <div class="bg-cut-blush" aria-hidden="true"></div>
+
+    <!-- GUEST INVITE VIEW -->
+    <div class="content-layer" id="inviteView">
+      <div class="hero-wrap">
+        <div class="hero-top-badge">Together with our families</div>
+
+        <section class="hero-arch paper-grain">
+          <!-- Hand-drawn botanical floral spray (top arch) -->
+          <svg class="floral-corner floral-top" viewBox="0 0 220 76" fill="none" aria-hidden="true">
+            <path d="M18 52 C60 22, 160 22, 202 52" stroke="#8b6b43" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+            <path d="M58 34 C46 28, 36 22, 28 14" stroke="#6d7c60" stroke-width="1.1" opacity="0.65"/>
+            <path d="M162 34 C174 28, 184 22, 192 14" stroke="#6d7c60" stroke-width="1.1" opacity="0.65"/>
+            <ellipse cx="44" cy="24" rx="11" ry="4.5" transform="rotate(-24 44 24)" fill="#f3d5d2" stroke="#8b1e2e" stroke-width="0.9"/>
+            <ellipse cx="176" cy="24" rx="11" ry="4.5" transform="rotate(24 176 24)" fill="#f3d5d2" stroke="#8b1e2e" stroke-width="0.9"/>
+            <ellipse cx="75" cy="26" rx="9" ry="4" transform="rotate(-12 75 26)" fill="#e3b2b0" stroke="#6b1220" stroke-width="0.8"/>
+            <ellipse cx="145" cy="26" rx="9" ry="4" transform="rotate(12 145 26)" fill="#e3b2b0" stroke="#6b1220" stroke-width="0.8"/>
+            <!-- Center blossom -->
+            <g transform="translate(110 26)">
+              <path d="M0 -18 C6 -12, 8 -5, 0 0 C-8 -5, -6 -12, 0 -18Z" fill="#8b1e2e"/>
+              <path d="M17 -6 C13 1, 6 5, 0 0 C3 -8, 10 -10, 17 -6Z" fill="#f3d5d2" stroke="#6b1220" stroke-width="0.9"/>
+              <path d="M-17 -6 C-13 1, -6 5, 0 0 C-3 -8, -10 -10, -17 -6Z" fill="#f3d5d2" stroke="#6b1220" stroke-width="0.9"/>
+              <path d="M11 13 C4 12, 0 6, 0 0 C6 0, 12 6, 11 13Z" fill="#e3b2b0" stroke="#6b1220" stroke-width="0.9"/>
+              <path d="M-11 13 C-4 12, 0 6, 0 0 C-6 0, -12 6, -11 13Z" fill="#e3b2b0" stroke="#6b1220" stroke-width="0.9"/>
+              <circle cx="0" cy="0" r="4.5" fill="#b8925a"/>
+              <circle cx="0" cy="0" r="2" fill="#fbf6ee"/>
+            </g>
+          </svg>
+
+          <div class="eyebrow" style="position:relative; z-index:2; margin-top:24px;">Wedding Celebration</div>
+
+          <h1 class="couple-names">
+            <span class="name-line">Upwan<br/>Prabhakar</span>
+            <span class="amp">&amp;</span>
+            <span class="name-line">Madhu<br/>Kumari</span>
+          </h1>
+
+          <p class="hero-invite-copy">
+            With joy and gratitude, we invite you to celebrate our wedding festivities with us.
+          </p>
+
+          <!-- Tap Date: .ics or Google Calendar -->
+          <button class="quick-pill" id="datePillBtn" type="button">
+            <span class="quick-pill-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </span>
+            <span class="quick-pill-text">
+              <span class="quick-pill-label">Tap to save date</span>
+              <span class="quick-pill-value">3rd March 2027</span>
+              <span class="quick-pill-sub">Wednesday · 4:00 PM onwards</span>
+            </span>
+            <span class="quick-pill-chevron" aria-hidden="true">›</span>
+          </button>
+
+          <!-- Tap Venue: Google Maps -->
+          <a
+            class="quick-pill"
+            href="https://maps.app.goo.gl/Y2FRm78sUkKtc2jc8?g_st=ac"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="quick-pill-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </span>
+            <span class="quick-pill-text">
+              <span class="quick-pill-label">Tap for Google Maps</span>
+              <span class="quick-pill-value">Prabhakar's Home</span>
+              <span class="quick-pill-sub">Runni Saidpur</span>
+            </span>
+            <span class="quick-pill-chevron" aria-hidden="true">›</span>
+          </a>
+
+          <!-- Subtle bottom corner florals -->
+          <svg class="floral-corner floral-bottom-left" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+            <path d="M6 84 C16 58, 34 40, 62 28" stroke="#8b6b43" stroke-width="1" opacity="0.5"/>
+            <ellipse cx="22" cy="64" rx="12" ry="5.5" transform="rotate(-48 22 64)" fill="#f3d5d2" stroke="#8b1e2e" stroke-width="0.8"/>
+            <ellipse cx="38" cy="48" rx="11" ry="5" transform="rotate(-24 38 48)" fill="#e3b2b0" stroke="#6b1220" stroke-width="0.8"/>
+            <circle cx="16" cy="74" r="5" fill="#8b1e2e"/>
+            <circle cx="16" cy="74" r="2" fill="#dcc193"/>
+          </svg>
+          <svg class="floral-corner floral-bottom-right" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+            <path d="M6 84 C16 58, 34 40, 62 28" stroke="#8b6b43" stroke-width="1" opacity="0.5"/>
+            <ellipse cx="22" cy="64" rx="12" ry="5.5" transform="rotate(-48 22 64)" fill="#f3d5d2" stroke="#8b1e2e" stroke-width="0.8"/>
+            <ellipse cx="38" cy="48" rx="11" ry="5" transform="rotate(-24 38 48)" fill="#e3b2b0" stroke="#6b1220" stroke-width="0.8"/>
+            <circle cx="16" cy="74" r="5" fill="#8b1e2e"/>
+            <circle cx="16" cy="74" r="2" fill="#dcc193"/>
+          </svg>
+        </section>
+      </div>
+
+      <!-- Swipeable Event Cards -->
+      <div class="section-head">
+        <div class="eyebrow">Festivities</div>
+        <h2 class="section-title">Celebration Schedule</h2>
+        <div class="divider-floral" aria-hidden="true">
+          <span></span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="4" r="3" fill="#8b1e2e"/>
+            <circle cx="16" cy="10" r="3" fill="#e3b2b0"/>
+            <circle cx="10" cy="16" r="3" fill="#8b1e2e"/>
+            <circle cx="4" cy="10" r="3" fill="#e3b2b0"/>
+            <circle cx="10" cy="10" r="2.2" fill="#b8925a"/>
+          </svg>
+          <span></span>
+        </div>
+      </div>
+
+      <section class="events-viewport" aria-label="Event cards">
+        <div class="events-track" id="eventsTrack">
+          <!-- Card 1: Puja Matkor -->
+          <article class="event-slide">
+            <div class="event-card paper-grain">
+              <div>
+                <span class="event-tag">Event 1 of 3</span>
+                <h3 class="event-name">Puja Matkor</h3>
+                <ul class="event-meta">
+                  <li><span class="meta-dot">✦</span><span><strong>Monday, 1st March 2027</strong></span></li>
+                  <li><span class="meta-dot">✦</span><span>3:00 PM</span></li>
+                  <li><span class="meta-dot">✦</span><span>No dress code</span></li>
+                  <li><span class="meta-dot">✦</span><span>Prabhakar's Home, Runni Saidpur</span></li>
+                </ul>
+              </div>
+              <div class="event-footer-row">
+                <span style="color:var(--ink-muted);">Day 1</span>
+                <a class="event-map-link" href="https://maps.app.goo.gl/Y2FRm78sUkKtc2jc8?g_st=ac" target="_blank" rel="noopener noreferrer">Open Map →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Haldi & Mehndi -->
+          <article class="event-slide">
+            <div class="event-card paper-grain">
+              <div>
+                <span class="event-tag">Event 2 of 3</span>
+                <h3 class="event-name">Haldi &amp; Mehndi</h3>
+                <ul class="event-meta">
+                  <li><span class="meta-dot">✦</span><span><strong>Tuesday, 2nd March 2027</strong></span></li>
+                  <li><span class="meta-dot">✦</span><span>Haldi: 10:00 AM onwards<br/>Mehndi: 4:00 PM onwards</span></li>
+                  <li><span class="meta-dot">✦</span><span>Dress code: Yellow for Haldi, Mehndi color for Mehndi</span></li>
+                  <li><span class="meta-dot">✦</span><span>Prabhakar's Home, Runni Saidpur</span></li>
+                </ul>
+              </div>
+              <div class="event-footer-row">
+                <span style="color:var(--ink-muted);">Day 2</span>
+                <a class="event-map-link" href="https://maps.app.goo.gl/Y2FRm78sUkKtc2jc8?g_st=ac" target="_blank" rel="noopener noreferrer">Open Map →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: The Wedding -->
+          <article class="event-slide">
+            <div class="event-card wedding-card">
+              <div>
+                <span class="event-tag">Event 3 of 3</span>
+                <h3 class="event-name">The Wedding</h3>
+                <ul class="event-meta">
+                  <li><span class="meta-dot">✦</span><span><strong>Wednesday, 3rd March 2027</strong></span></li>
+                  <li><span class="meta-dot">✦</span><span>4:00 PM onwards</span></li>
+                  <li><span class="meta-dot">✦</span><span>No dress code</span></li>
+                  <li><span class="meta-dot">✦</span><span>Prabhakar's Home, Runni Saidpur</span></li>
+                </ul>
+              </div>
+              <div class="event-footer-row">
+                <span style="color:var(--blush);">Day 3</span>
+                <a class="event-map-link" href="https://maps.app.goo.gl/Y2FRm78sUkKtc2jc8?g_st=ac" target="_blank" rel="noopener noreferrer">Open Map →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="carousel-controls">
+          <button class="swipe-arrow" id="prevSlideBtn" type="button" aria-label="Previous event">‹</button>
+          <div class="carousel-dots" id="carouselDots">
+            <button class="carousel-dot active" type="button" data-index="0" aria-label="Go to Puja Matkor"></button>
+            <button class="carousel-dot" type="button" data-index="1" aria-label="Go to Haldi and Mehndi"></button>
+            <button class="carousel-dot" type="button" data-index="2" aria-label="Go to The Wedding"></button>
+          </div>
+          <button class="swipe-arrow" id="nextSlideBtn" type="button" aria-label="Next event">›</button>
+        </div>
+        <div class="swipe-hint">Swipe cards to view all events</div>
+      </section>
+
+      <!-- RSVP Section -->
+      <div class="section-head" id="rsvpSection">
+        <div class="eyebrow">Kindly Respond</div>
+        <h2 class="section-title">RSVP</h2>
+        <div class="divider-floral" aria-hidden="true">
+          <span></span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="4" r="3" fill="#8b1e2e"/>
+            <circle cx="16" cy="10" r="3" fill="#e3b2b0"/>
+            <circle cx="10" cy="16" r="3" fill="#8b1e2e"/>
+            <circle cx="4" cy="10" r="3" fill="#e3b2b0"/>
+            <circle cx="10" cy="10" r="2.2" fill="#b8925a"/>
+          </svg>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="paper-stack alt">
+        <section class="paper-card paper-grain">
+          <div class="inner-frame">
+            <form id="rsvpForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="guestName">Full Name</label>
+                <input class="text-input" id="guestName" type="text" placeholder="e.g. Rohan Verma" autocomplete="name" required />
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Will you attend?</span>
+                <div class="choice-row">
+                  <button class="choice-btn active" id="attendYesBtn" type="button">Yes, attending</button>
+                  <button class="choice-btn" id="attendNoBtn" type="button">Sorry, can't</button>
+                </div>
+              </div>
+
+              <div class="form-group" id="guestCountGroup">
+                <span class="form-label">Head Count (including you)</span>
+                <div class="stepper">
+                  <button class="stepper-btn" id="decGuestBtn" type="button" aria-label="Decrease guests">−</button>
+                  <span class="stepper-val" id="guestCountDisplay">1</span>
+                  <button class="stepper-btn" id="incGuestBtn" type="button" aria-label="Increase guests">+</button>
+                </div>
+              </div>
+
+              <button class="btn-primary" id="saveRsvpBtn" type="submit">Save RSVP</button>
+              <button class="btn-whatsapp" id="rsvpWhatsappBtn" type="button">Save &amp; Reply on WhatsApp</button>
+
+              <p style="font-size:11px; color:var(--ink-muted); text-align:center; margin-top:8px;">
+                Submitting again with the same name replaces your earlier reply.
+              </p>
+
+              <div class="status-box" id="rsvpStatus" role="status" aria-live="polite"></div>
+
+              <div class="wa-link-panel" id="waLinkPanel">
+                <a class="btn-whatsapp" id="waDirectLink" href="https://wa.me/919036148474" target="_blank" rel="noopener noreferrer">
+                  Tap to open WhatsApp →
+                </a>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <footer class="invite-footer">
+        <div>With love, Upwan Prabhakar &amp; Madhu Kumari</div>
+        <button class="host-toggle-btn" id="openPrivateBtn" type="button">Host view (private)</button>
+      </footer>
+    </div>
+
+    <!-- PRIVATE HOST VIEW (#private) -->
+    <div class="content-layer hidden" id="privateView">
+      <div class="hero-wrap" style="padding-top:16px;">
+        <div class="hero-top-badge">Private Host Page</div>
+      </div>
+
+      <div class="paper-stack" style="margin-top:12px;">
+        <section class="paper-card paper-grain">
+          <div class="inner-frame">
+            <div style="text-align:center; margin-bottom:14px;">
+              <div class="eyebrow">Upwan &amp; Madhu</div>
+              <h2 class="section-title" style="margin-top:2px;">Total Guests</h2>
+              <p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">
+                Password is checked by Google Apps Script before showing counts.
+              </p>
+            </div>
+
+            <form id="hostAuthForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="hostPassword">Host Password</label>
+                <input class="text-input" id="hostPassword" type="password" placeholder="Enter host password" autocomplete="current-password" required />
+              </div>
+              <button class="btn-primary" id="unlockStatsBtn" type="submit" style="margin-bottom:0;">View Guest Count</button>
+            </form>
+
+            <div class="status-box" id="hostStatus" role="status" aria-live="polite"></div>
+
+            <div id="hostDashboard" class="hidden">
+              <div class="stats-grid">
+                <div class="stat-tile">
+                  <span class="stat-num" id="statTotalGuests">0</span>
+                  <span class="stat-lbl">Total Guests</span>
+                </div>
+                <div class="stat-tile">
+                  <span class="stat-num" id="statYesCount">0</span>
+                  <span class="stat-lbl">Yes</span>
+                </div>
+                <div class="stat-tile">
+                  <span class="stat-num" id="statNoCount">0</span>
+                  <span class="stat-lbl">No</span>
+                </div>
+              </div>
+
+              <div class="guest-table-wrap">
+                <table class="guest-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Status</th>
+                      <th style="text-align:right;">Guests</th>
+                    </tr>
+                  </thead>
+                  <tbody id="guestTableBody">
+                    <tr><td colspan="3" style="text-align:center; color:var(--ink-muted); padding:14px;">No replies yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <button class="btn-secondary" id="backToInviteBtn" type="button" style="margin-top:14px;">← Back to Invite</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* =====================================================================
+       SETUP: Paste your deployed Google Apps Script Web App URL below.
+       (Ends with /exec)
+    ===================================================================== */
+    const SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+    const WHATSAPP_NUMBER = "919036148474";
+
+    function isScriptConfigured() {
+      return (
+        typeof SCRIPT_URL === "string" &&
+        SCRIPT_URL.startsWith("https://script.google.com/") &&
+        !SCRIPT_URL.includes("PASTE_YOUR_APPS_SCRIPT_URL_HERE")
+      );
+    }
+
+    /* ---------------------------------------------------------------------
+       1. Envelope Cover + Falling Petals
+    --------------------------------------------------------------------- */
+    const envelopeCover = document.getElementById("envelopeCover");
+    const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");
+    const petalsLayer = document.getElementById("petalsLayer");
+    let coverOpened = false;
+
+    function spawnPetals(count) {
+      const colors = ["#8b1e2e", "#f3d5d2", "#fbf6ee", "#d99b9d", "#a82d3f"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "petal";
+        const size = 10 + Math.random() * 12;
+        const left = Math.random() * 100;
+        const delay = Math.random() * 0.9;
+        const dur = 3.2 + Math.random() * 2.4;
+        const drift = (Math.random() - 0.5) * 120;
+        const spin = (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 260);
+        const color = colors[i % colors.length];
+
+        el.style.left = left + "%";
+        el.style.width = size + "px";
+        el.style.height = size * 1.25 + "px";
+        el.style.animationDelay = delay + "s";
+        el.style.animationDuration = dur + "s";
+        el.style.setProperty("--drift", drift + "px");
+        el.style.setProperty("--spin", spin + "deg");
+        el.innerHTML =
+          '<svg viewBox="0 0 24 30" width="100%" height="100%" aria-hidden="true">' +
+          '<path d="M12 1 C20 6, 23 17, 12 29 C1 17, 4 6, 12 1Z" fill="' + color + '" opacity="0.92"/>' +
+          "</svg>";
+        petalsLayer.appendChild(el);
+        setTimeout(() => el.remove(), (delay + dur) * 1000 + 250);
+      }
+    }
+
+    function openCover() {
+      if (coverOpened) return;
+      coverOpened = true;
+      envelopeCover.classList.add("opening");
+      spawnPetals(28);
+      setTimeout(() => {
+        envelopeCover.classList.add("dismissed");
+        document.body.classList.remove("cover-locked");
+      }, 980);
+    }
+
+    openEnvelopeBtn.addEventListener("click", openCover);
+
+    /* ---------------------------------------------------------------------
+       2. Date Modal (.ics download + Google Calendar)
+    --------------------------------------------------------------------- */
+    const datePillBtn = document.getElementById("datePillBtn");
+    const calendarModal = document.getElementById("calendarModal");
+    const closeCalendarModalBtn = document.getElementById("closeCalendarModalBtn");
+    const downloadIcsBtn = document.getElementById("downloadIcsBtn");
+
+    datePillBtn.addEventListener("click", () => {
+      calendarModal.classList.add("open");
+    });
+
+    closeCalendarModalBtn.addEventListener("click", () => {
+      calendarModal.classList.remove("open");
+    });
+
+    calendarModal.addEventListener("click", (e) => {
+      if (e.target === calendarModal) calendarModal.classList.remove("open");
+    });
+
+    downloadIcsBtn.addEventListener("click", () => {
+      const icsLines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Upwan and Madhu Wedding//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        "UID:upwan-madhu-20270303@wedding",
+        "DTSTAMP:20261227T100000Z",
+        "DTSTART:20270303T103000Z",
+        "DTEND:20270303T163000Z",
+        "SUMMARY:Upwan Prabhakar & Madhu Kumari Wedding",
+        "DESCRIPTION:Wedding celebration of Upwan Prabhakar & Madhu Kumari. 4:00 PM onwards. Map: https://maps.app.goo.gl/Y2FRm78sUkKtc2jc8?g_st=ac",
+        "LOCATION:Prabhakar's Home, Runni Saidpur",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ];
+      const blob = new Blob([icsLines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Upwan-Madhu-Wedding.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      calendarModal.classList.remove("open");
+    });
+
+    /* ---------------------------------------------------------------------
+       3. Swipe Event Cards + Dots + Arrow Buttons
+    --------------------------------------------------------------------- */
+    const eventsTrack = document.getElementById("eventsTrack");
+    const slides = Array.from(eventsTrack.querySelectorAll(".event-slide"));
+    const dots = Array.from(document.querySelectorAll(".carousel-dot"));
+    const prevSlideBtn = document.getElementById("prevSlideBtn");
+    const nextSlideBtn = document.getElementById("nextSlideBtn");
+    let activeSlideIndex = 0;
+
+    function updateActiveDot(idx) {
+      activeSlideIndex = Math.max(0, Math.min(slides.length - 1, idx));
+      dots.forEach((d, i) => d.classList.toggle("active", i === activeSlideIndex));
+    }
+
+    function goToSlide(idx) {
+      const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+      slides[clamped].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      updateActiveDot(clamped);
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => goToSlide(Number(dot.dataset.index)));
+    });
+
+    prevSlideBtn.addEventListener("click", () => goToSlide(activeSlideIndex - 1));
+    nextSlideBtn.addEventListener("click", () => goToSlide(activeSlideIndex + 1));
+
+    eventsTrack.addEventListener("scroll", () => {
+      const trackCenter = eventsTrack.scrollLeft + eventsTrack.clientWidth / 2;
+      let closestIdx = 0;
+      let minDist = Infinity;
+      slides.forEach((slide, i) => {
+        const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+        const dist = Math.abs(slideCenter - trackCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = i;
+        }
+      });
+      updateActiveDot(closestIdx);
+    }, { passive: true });
+
+    /* ---------------------------------------------------------------------
+       4. RSVP Form (Real CORS POST to Google Apps Script, NEVER no-cors)
+    --------------------------------------------------------------------- */
+    const rsvpForm = document.getElementById("rsvpForm");
+    const guestNameInput = document.getElementById("guestName");
+    const attendYesBtn = document.getElementById("attendYesBtn");
+    const attendNoBtn = document.getElementById("attendNoBtn");
+    const guestCountGroup = document.getElementById("guestCountGroup");
+    const decGuestBtn = document.getElementById("decGuestBtn");
+    const incGuestBtn = document.getElementById("incGuestBtn");
+    const guestCountDisplay = document.getElementById("guestCountDisplay");
+    const saveRsvpBtn = document.getElementById("saveRsvpBtn");
+    const rsvpWhatsappBtn = document.getElementById("rsvpWhatsappBtn");
+    const rsvpStatus = document.getElementById("rsvpStatus");
+    const waLinkPanel = document.getElementById("waLinkPanel");
+    const waDirectLink = document.getElementById("waDirectLink");
+
+    let attending = "Yes";
+    let guestCount = 1;
+
+    function setAttending(value) {
+      attending = value;
+      attendYesBtn.classList.toggle("active", value === "Yes");
+      attendNoBtn.classList.toggle("active", value === "No");
+      if (value === "Yes") {
+        guestCountGroup.classList.remove("hidden");
+        if (guestCount < 1) guestCount = 1;
+        guestCountDisplay.textContent = String(guestCount);
+      } else {
+        guestCountGroup.classList.add("hidden");
+      }
+    }
+
+    attendYesBtn.addEventListener("click", () => setAttending("Yes"));
+    attendNoBtn.addEventListener("click", () => setAttending("No"));
+
+    decGuestBtn.addEventListener("click", () => {
+      guestCount = Math.max(1, guestCount - 1);
+      guestCountDisplay.textContent = String(guestCount);
+    });
+
+    incGuestBtn.addEventListener("click", () => {
+      guestCount = Math.min(20, guestCount + 1);
+      guestCountDisplay.textContent = String(guestCount);
+    });
+
+    function showStatus(el, kind, msg) {
+      el.className = "status-box show " + kind;
+      el.textContent = msg;
+    }
+
+    function buildWhatsAppUrl(name, status, count) {
+      const text =
+        status === "Yes"
+          ? "Hi! RSVP from " + name + ": Yes, attending (" + count + (count === 1 ? " guest" : " guests") + ") for Upwan & Madhu's wedding on 3rd March 2027."
+          : "Hi! RSVP from " + name + ": Sorry, won't be able to attend Upwan & Madhu's wedding on 3rd March 2027.";
+      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+    }
+
+    async function submitRsvp(showWaAfterSave) {
+      waLinkPanel.classList.remove("show");
+      const name = guestNameInput.value.trim();
+      if (!name) {
+        showStatus(rsvpStatus, "err", "Please enter your name first.");
+        guestNameInput.focus();
+        return;
+      }
+
+      const finalGuests = attending === "Yes" ? guestCount : 0;
+
+      if (!isScriptConfigured()) {
+        showStatus(
+          rsvpStatus,
+          "err",
+          "Not saved: connect your Google Sheet Apps Script URL inside index.html first."
+        );
+        return;
+      }
+
+      saveRsvpBtn.disabled = true;
+      rsvpWhatsappBtn.disabled = true;
+      showStatus(rsvpStatus, "info", "Saving your reply to the guest sheet...");
+
+      try {
+        // Using text/plain avoids CORS preflight OPTIONS while still reading the real JSON response (never no-cors).
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "rsvp",
+            name: name,
+            attending: attending,
+            guests: finalGuests
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error("Server returned status " + res.status);
+        }
+
+        const data = await res.json();
+        if (!data || data.ok !== true || data.saved !== true) {
+          throw new Error((data && data.error) || "Sheet did not confirm save.");
+        }
+
+        const msg = data.updated
+          ? "Saved! Updated your previous reply for " + name + "."
+          : "Saved! Thank you, " + name + ". Your reply is recorded.";
+        showStatus(rsvpStatus, "ok", msg);
+
+        if (showWaAfterSave) {
+          waDirectLink.href = buildWhatsAppUrl(name, attending, finalGuests);
+          waLinkPanel.classList.add("show");
+        }
+      } catch (err) {
+        showStatus(
+          rsvpStatus,
+          "err",
+          "Could not confirm save (" + (err && err.message ? err.message : "network error") + "). Please try again."
+        );
+      } finally {
+        saveRsvpBtn.disabled = false;
+        rsvpWhatsappBtn.disabled = false;
+      }
+    }
+
+    rsvpForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitRsvp(false);
+    });
+
+    rsvpWhatsappBtn.addEventListener("click", () => {
+      submitRsvp(true);
+    });
+
+    /* ---------------------------------------------------------------------
+       5. Private Host Page (#private) — Apps Script checks password first
+    --------------------------------------------------------------------- */
+    const inviteView = document.getElementById("inviteView");
+    const privateView = document.getElementById("privateView");
+    const openPrivateBtn = document.getElementById("openPrivateBtn");
+    const backToInviteBtn = document.getElementById("backToInviteBtn");
+    const hostAuthForm = document.getElementById("hostAuthForm");
+    const hostPasswordInput = document.getElementById("hostPassword");
+    const unlockStatsBtn = document.getElementById("unlockStatsBtn");
+    const hostStatus = document.getElementById("hostStatus");
+    const hostDashboard = document.getElementById("hostDashboard");
+    const statTotalGuests = document.getElementById("statTotalGuests");
+    const statYesCount = document.getElementById("statYesCount");
+    const statNoCount = document.getElementById("statNoCount");
+    const guestTableBody = document.getElementById("guestTableBody");
+
+    function applyRoute() {
+      const isPrivate = window.location.hash === "#private";
+      if (isPrivate) {
+        envelopeCover.classList.add("dismissed");
+        document.body.classList.remove("cover-locked");
+        inviteView.classList.add("hidden");
+        privateView.classList.remove("hidden");
+      } else {
+        privateView.classList.add("hidden");
+        inviteView.classList.remove("hidden");
+      }
+    }
+
+    openPrivateBtn.addEventListener("click", () => {
+      window.location.hash = "#private";
+      applyRoute();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    backToInviteBtn.addEventListener("click", () => {
+      window.location.hash = "";
+      applyRoute();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("hashchange", applyRoute);
+    applyRoute();
+
+    hostAuthForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hostDashboard.classList.add("hidden");
+
+      const password = hostPasswordInput.value;
+      if (!password) {
+        showStatus(hostStatus, "err", "Please enter the host password.");
+        return;
+      }
+
+      if (!isScriptConfigured()) {
+        showStatus(
+          hostStatus,
+          "err",
+          "Connect your Google Sheet Apps Script URL inside index.html first."
+        );
+        return;
+      }
+
+      unlockStatsBtn.disabled = true;
+      showStatus(hostStatus, "info", "Checking password...");
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "stats", password: password })
+        });
+
+        if (!res.ok) {
+          throw new Error("Server returned status " + res.status);
+        }
+
+        const data = await res.json();
+        if (!data || data.ok !== true) {
+          throw new Error((data && data.error) || "Incorrect password.");
+        }
+
+        statTotalGuests.textContent = String(Number(data.totalGuests) || 0);
+        statYesCount.textContent = String(Number(data.yesCount) || 0);
+        statNoCount.textContent = String(Number(data.noCount) || 0);
+
+        const entries = Array.isArray(data.entries) ? data.entries : [];
+        guestTableBody.innerHTML = "";
+        if (entries.length === 0) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 3;
+          td.style.textAlign = "center";
+          td.style.color = "var(--ink-muted)";
+          td.style.padding = "14px";
+          td.textContent = "No replies yet.";
+          tr.appendChild(td);
+          guestTableBody.appendChild(tr);
+        } else {
+          entries.forEach((row) => {
+            const tr = document.createElement("tr");
+
+            const tdName = document.createElement("td");
+            tdName.textContent = row.name || "";
+
+            const tdStatus = document.createElement("td");
+            const badge = document.createElement("span");
+            const isYes = String(row.attending || "").toLowerCase() === "yes";
+            badge.className = isYes ? "badge-yes" : "badge-no";
+            badge.textContent = isYes ? "Yes" : "No";
+            tdStatus.appendChild(badge);
+
+            const tdGuests = document.createElement("td");
+            tdGuests.style.textAlign = "right";
+            tdGuests.textContent = String(Number(row.guests) || 0);
+
+            tr.appendChild(tdName);
+            tr.appendChild(tdStatus);
+            tr.appendChild(tdGuests);
+            guestTableBody.appendChild(tr);
+          });
+        }
+
+        showStatus(hostStatus, "ok", "Unlocked. Showing latest guest counts.");
+        hostDashboard.classList.remove("hidden");
+      } catch (err) {
+        showStatus(
+          hostStatus,
+          "err",
+          (err && err.message) || "Could not unlock guest count."
+        );
+      } finally {
+        unlockStatsBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
