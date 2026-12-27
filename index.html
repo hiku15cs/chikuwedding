@@ -1062,7 +1062,7 @@
       color: var(--red-mid);
     }
 
-    /* Interactive Royal Scroll ("Shahi Sandesh") */
+    /* Interactive Royal Scroll ("Shahi Sandesh") — matched to Deep Red / Ivory / Blush theme */
     .events-track {
       align-items: flex-start;
     }
@@ -1078,7 +1078,7 @@
       user-select: none;
     }
 
-    /* Antique wooden rollers */
+    /* Deep crimson lacquer rollers with champagne-gold end caps */
     .scroll-roller {
       position: relative;
       z-index: 4;
@@ -1087,15 +1087,15 @@
       border-radius: 9px;
       background: linear-gradient(
         180deg,
-        #3f1f0c 0%,
-        #8a5228 24%,
-        #c18248 42%,
-        #733f1b 72%,
-        #3a1b09 100%
+        #440913 0%,
+        #7f1a29 26%,
+        #a63345 44%,
+        #6b1220 74%,
+        #3d0811 100%
       );
       box-shadow:
-        0 5px 12px rgba(45, 20, 6, 0.34),
-        inset 0 1px 1px rgba(255, 224, 178, 0.35);
+        0 5px 12px rgba(79, 12, 23, 0.28),
+        inset 0 1px 1px rgba(243, 213, 210, 0.35);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1107,9 +1107,9 @@
       width: 14px;
       height: 24px;
       border-radius: 5px;
-      background: linear-gradient(180deg, #f3dca2 0%, #b88b43 45%, #7c541f 85%, #e5c682 100%);
-      border: 1px solid rgba(72, 42, 12, 0.55);
-      box-shadow: 0 2px 6px rgba(40, 18, 5, 0.38);
+      background: linear-gradient(180deg, #f3e2be 0%, #c49c5d 46%, #8e6935 84%, #ead4a6 100%);
+      border: 1px solid rgba(79, 12, 23, 0.42);
+      box-shadow: 0 2px 6px rgba(79, 12, 23, 0.3);
       flex-shrink: 0;
     }
 
@@ -1121,19 +1121,19 @@
       margin-right: -6px;
     }
 
-    /* Parchment body that smoothly unrolls */
+    /* Ivory & soft blush paper body that smoothly unrolls */
     .scroll-body {
       position: relative;
       z-index: 2;
       overflow: hidden;
       max-height: 92px;
-      background: linear-gradient(180deg, #f4e4bc 0%, #ecd6a5 50%, #e2c792 100%);
+      background: linear-gradient(180deg, #fffdf9 0%, #fbf6ee 52%, #f4deda 100%);
       box-shadow:
-        inset 0 0 26px rgba(92, 46, 14, 0.38),
-        inset 0 0 6px rgba(59, 25, 6, 0.45),
-        0 8px 18px rgba(52, 24, 7, 0.16);
-      border-left: 1px solid rgba(92, 46, 14, 0.42);
-      border-right: 1px solid rgba(92, 46, 14, 0.42);
+        inset 0 0 22px rgba(107, 18, 32, 0.12),
+        inset 0 0 4px rgba(184, 146, 90, 0.28),
+        0 8px 18px rgba(79, 12, 23, 0.14);
+      border-left: 1px solid rgba(184, 146, 90, 0.45);
+      border-right: 1px solid rgba(184, 146, 90, 0.45);
       transition: max-height 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -1142,7 +1142,7 @@
       height: 310px;
     }
 
-    /* Rolled-up closed cover with silk rope & wax seal */
+    /* Rolled-up closed cover in ivory/blush paper with silk rope & wax seal */
     .scroll-closed-overlay {
       position: absolute;
       inset: 0;
@@ -1154,12 +1154,12 @@
       background:
         repeating-linear-gradient(
           90deg,
-          rgba(116, 63, 21, 0.05) 0px,
-          rgba(116, 63, 21, 0.05) 2px,
+          rgba(107, 18, 32, 0.03) 0px,
+          rgba(107, 18, 32, 0.03) 2px,
           transparent 2px,
-          transparent 7px
+          transparent 8px
         ),
-        linear-gradient(180deg, #e8cf9b 0%, #f4e4bc 48%, #d9ba80 100%);
+        linear-gradient(180deg, #f3dcd8 0%, #fbf6ee 48%, #ebd0cb 100%);
       transition: opacity 0.38s ease, visibility 0.38s ease;
     }
 
@@ -1171,18 +1171,18 @@
 
     .scroll-closed-title {
       position: absolute;
-      top: 10px;
+      top: 9px;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #5b3113;
-      opacity: 0.85;
+      color: var(--red-deep);
+      opacity: 0.9;
       pointer-events: none;
     }
 
-    /* Crimson-gold silk rope handle (Pointer Events drag target) */
+    /* Deep-red & gold silk rope handle (Pointer Events drag target) */
     .rope-handle {
       position: relative;
       z-index: 5;
@@ -1212,14 +1212,14 @@
       transform: translateY(-50%);
       background: repeating-linear-gradient(
         135deg,
-        #8b1222 0px,
-        #8b1222 7px,
-        #d9ad54 7px,
-        #d9ad54 10px,
-        #680c18 10px,
-        #680c18 15px
+        #6b1220 0px,
+        #6b1220 7px,
+        #d8ba84 7px,
+        #d8ba84 10px,
+        #8b1e2e 10px,
+        #8b1e2e 15px
       );
-      box-shadow: 0 2px 5px rgba(48, 12, 12, 0.35), inset 0 1px 1px rgba(255, 224, 150, 0.45);
+      box-shadow: 0 2px 6px rgba(79, 12, 23, 0.28), inset 0 1px 1px rgba(251, 246, 238, 0.4);
       transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
@@ -1236,24 +1236,24 @@
       width: 48px;
       height: 48px;
       border-radius: 999px;
-      background: radial-gradient(circle at 32% 30%, #c82a3b 0%, #8e1120 56%, #5a0812 100%);
-      border: 2px solid rgba(235, 198, 122, 0.72);
+      background: radial-gradient(circle at 32% 30%, #a9283b 0%, #7d1525 56%, #4f0c17 100%);
+      border: 2px solid rgba(220, 193, 147, 0.82);
       box-shadow:
-        0 4px 12px rgba(45, 5, 10, 0.48),
-        inset 0 2px 4px rgba(255, 178, 178, 0.28);
+        0 4px 12px rgba(79, 12, 23, 0.4),
+        inset 0 2px 4px rgba(243, 213, 210, 0.28);
       display: grid;
       place-items: center;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 13px;
       font-weight: 700;
-      color: #f6dfad;
+      color: var(--ivory);
       letter-spacing: 0.04em;
     }
 
     .rope-tassel {
       width: 4px;
-      height: 16px;
-      background: repeating-linear-gradient(180deg, #8b1222 0px, #8b1222 4px, #d9ad54 4px, #d9ad54 6px);
+      height: 15px;
+      background: repeating-linear-gradient(180deg, #6b1220 0px, #6b1220 4px, #dcc193 4px, #dcc193 6px);
       border-radius: 0 0 3px 3px;
       margin-top: -1px;
     }
@@ -1265,19 +1265,19 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #5b3113;
-      opacity: 0.85;
+      color: var(--ink-muted);
+      opacity: 0.9;
       pointer-events: none;
     }
 
-    /* Unrolled Parchment Inner Content */
+    /* Unrolled Ivory/Blush Card Inner Content */
     .parchment-content {
       height: 100%;
       padding: 14px 12px;
       opacity: 0;
       transform: translateY(-6px);
       transition: opacity 0.45s ease 0.2s, transform 0.45s ease 0.2s;
-      color: #3b2210;
+      color: var(--ink);
       cursor: pointer;
     }
 
@@ -1291,12 +1291,12 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1.5px solid #b5893d;
-      outline: 1px solid rgba(139, 98, 35, 0.45);
+      border: 1.5px solid var(--gold);
+      outline: 1px solid rgba(184, 146, 90, 0.45);
       outline-offset: -5px;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 14px 12px 12px;
-      background: rgba(255, 248, 228, 0.25);
+      background: rgba(255, 253, 249, 0.55);
     }
 
     .parchment-shahi-label {
@@ -1307,19 +1307,20 @@
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #844e1d;
+      color: var(--red-mid);
       margin-bottom: 6px;
     }
 
     .parchment-content .event-tag {
-      background: rgba(139, 18, 34, 0.11);
-      color: #6b1220;
-      border: 1px solid rgba(139, 18, 34, 0.24);
+      background: var(--blush);
+      color: var(--red-deep);
+      border: 1px solid rgba(107, 18, 32, 0.16);
       margin-bottom: 8px;
+      align-self: flex-start;
     }
 
     .parchment-content .event-name {
-      color: #3b2210;
+      color: var(--red-deep);
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 27px;
       font-weight: 700;
@@ -1327,61 +1328,35 @@
     }
 
     .parchment-content .event-meta {
-      color: #3b2210;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.32;
+      color: var(--ink);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.42;
       gap: 6px;
     }
 
     .parchment-content .event-meta .meta-dot {
-      color: #8b1222;
+      color: var(--gold);
       font-size: 12px;
     }
 
     .parchment-content .event-footer-row {
-      border-top: 1px dashed rgba(133, 86, 31, 0.55);
+      border-top: 1px dashed rgba(184, 146, 90, 0.55);
       margin-top: 12px;
       padding-top: 9px;
-      color: #5b3113;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 13px;
-      font-weight: 700;
+      color: var(--ink-muted);
+      font-family: "DM Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
     }
 
     .parchment-content .event-map-link {
-      color: #7c1423;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 14px;
-      font-weight: 700;
+      color: var(--red-mid);
+      font-family: "DM Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
     }
-
-    .roll-up-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      margin-top: 11px;
-      padding: 8px 10px;
-      border-radius: 999px;
-      border: 1px solid #9f7531;
-      background: linear-gradient(180deg, #f8ecd0 0%, #e1c386 100%);
-      color: #3b2210;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(68, 36, 10, 0.16);
-    }
-
-    .roll-up-btn:active {
-      transform: scale(0.97);
-    }
-
   </style>
 </head>
 <body class="cover-locked">
