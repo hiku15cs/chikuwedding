@@ -978,6 +978,410 @@
       cursor: pointer;
       padding: 6px 12px;
     }
+
+    /* Royal Elliptical Portrait Frames (Groom & Bride) */
+    .couple-names .person-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin: 6px 0;
+    }
+
+    .couple-names .name-line {
+      line-height: 1.08;
+      margin-top: 2px;
+    }
+
+    .royal-portrait-wrap {
+      position: relative;
+      width: 96px;
+      height: 118px;
+      margin: 0 auto;
+      flex-shrink: 0;
+    }
+
+    .royal-portrait-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(155deg, #f6e3b0 0%, #c69b4e 32%, #8e6828 64%, #ebd193 100%);
+      border: 2px solid #5e1120;
+      box-shadow:
+        0 8px 18px rgba(79, 12, 23, 0.22),
+        inset 0 1px 2px rgba(255, 250, 230, 0.75);
+      display: block;
+    }
+
+    .royal-portrait-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #fffaf0 0%, #f3d5d2 62%, #d9a7a8 100%);
+      border: 2px solid #fbf6ee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-photo {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--red-deep);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .portrait-fallback span {
+      font-family: "DM Sans", sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red-mid);
+    }
+
+    /* Interactive Royal Scroll ("Shahi Sandesh") */
+    .events-track {
+      align-items: flex-start;
+    }
+
+    .event-slide::before {
+      display: none;
+    }
+
+    .royal-scroll {
+      position: relative;
+      width: 100%;
+      padding: 0 8px;
+      user-select: none;
+    }
+
+    /* Antique wooden rollers */
+    .scroll-roller {
+      position: relative;
+      z-index: 4;
+      height: 18px;
+      margin: 0 -8px;
+      border-radius: 9px;
+      background: linear-gradient(
+        180deg,
+        #3f1f0c 0%,
+        #8a5228 24%,
+        #c18248 42%,
+        #733f1b 72%,
+        #3a1b09 100%
+      );
+      box-shadow:
+        0 5px 12px rgba(45, 20, 6, 0.34),
+        inset 0 1px 1px rgba(255, 224, 178, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .scroll-roller::before,
+    .scroll-roller::after {
+      content: "";
+      width: 14px;
+      height: 24px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #f3dca2 0%, #b88b43 45%, #7c541f 85%, #e5c682 100%);
+      border: 1px solid rgba(72, 42, 12, 0.55);
+      box-shadow: 0 2px 6px rgba(40, 18, 5, 0.38);
+      flex-shrink: 0;
+    }
+
+    .scroll-roller::before {
+      margin-left: -6px;
+    }
+
+    .scroll-roller::after {
+      margin-right: -6px;
+    }
+
+    /* Parchment body that smoothly unrolls */
+    .scroll-body {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      max-height: 92px;
+      background: linear-gradient(180deg, #f4e4bc 0%, #ecd6a5 50%, #e2c792 100%);
+      box-shadow:
+        inset 0 0 26px rgba(92, 46, 14, 0.38),
+        inset 0 0 6px rgba(59, 25, 6, 0.45),
+        0 8px 18px rgba(52, 24, 7, 0.16);
+      border-left: 1px solid rgba(92, 46, 14, 0.42);
+      border-right: 1px solid rgba(92, 46, 14, 0.42);
+      transition: max-height 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .royal-scroll.unrolled .scroll-body {
+      max-height: 310px;
+      height: 310px;
+    }
+
+    /* Rolled-up closed cover with silk rope & wax seal */
+    .scroll-closed-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(116, 63, 21, 0.05) 0px,
+          rgba(116, 63, 21, 0.05) 2px,
+          transparent 2px,
+          transparent 7px
+        ),
+        linear-gradient(180deg, #e8cf9b 0%, #f4e4bc 48%, #d9ba80 100%);
+      transition: opacity 0.38s ease, visibility 0.38s ease;
+    }
+
+    .royal-scroll.unrolled .scroll-closed-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .scroll-closed-title {
+      position: absolute;
+      top: 10px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #5b3113;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* Crimson-gold silk rope handle (Pointer Events drag target) */
+    .rope-handle {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .rope-handle:active {
+      cursor: grabbing;
+    }
+
+    .silk-rope-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 12px;
+      transform: translateY(-50%);
+      background: repeating-linear-gradient(
+        135deg,
+        #8b1222 0px,
+        #8b1222 7px,
+        #d9ad54 7px,
+        #d9ad54 10px,
+        #680c18 10px,
+        #680c18 15px
+      );
+      box-shadow: 0 2px 5px rgba(48, 12, 12, 0.35), inset 0 1px 1px rgba(255, 224, 150, 0.45);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .seal-draggable {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+
+    .royal-wax-seal {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 32% 30%, #c82a3b 0%, #8e1120 56%, #5a0812 100%);
+      border: 2px solid rgba(235, 198, 122, 0.72);
+      box-shadow:
+        0 4px 12px rgba(45, 5, 10, 0.48),
+        inset 0 2px 4px rgba(255, 178, 178, 0.28);
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #f6dfad;
+      letter-spacing: 0.04em;
+    }
+
+    .rope-tassel {
+      width: 4px;
+      height: 16px;
+      background: repeating-linear-gradient(180deg, #8b1222 0px, #8b1222 4px, #d9ad54 4px, #d9ad54 6px);
+      border-radius: 0 0 3px 3px;
+      margin-top: -1px;
+    }
+
+    .scroll-pull-cue {
+      position: absolute;
+      bottom: 6px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5b3113;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* Unrolled Parchment Inner Content */
+    .parchment-content {
+      height: 100%;
+      padding: 14px 12px;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.45s ease 0.2s, transform 0.45s ease 0.2s;
+      color: #3b2210;
+      cursor: pointer;
+    }
+
+    .royal-scroll.unrolled .parchment-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .parchment-border {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5px solid #b5893d;
+      outline: 1px solid rgba(139, 98, 35, 0.45);
+      outline-offset: -5px;
+      border-radius: 8px;
+      padding: 14px 12px 12px;
+      background: rgba(255, 248, 228, 0.25);
+    }
+
+    .parchment-shahi-label {
+      display: block;
+      text-align: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #844e1d;
+      margin-bottom: 6px;
+    }
+
+    .parchment-content .event-tag {
+      background: rgba(139, 18, 34, 0.11);
+      color: #6b1220;
+      border: 1px solid rgba(139, 18, 34, 0.24);
+      margin-bottom: 8px;
+    }
+
+    .parchment-content .event-name {
+      color: #3b2210;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .parchment-content .event-meta {
+      color: #3b2210;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.32;
+      gap: 6px;
+    }
+
+    .parchment-content .event-meta .meta-dot {
+      color: #8b1222;
+      font-size: 12px;
+    }
+
+    .parchment-content .event-footer-row {
+      border-top: 1px dashed rgba(133, 86, 31, 0.55);
+      margin-top: 12px;
+      padding-top: 9px;
+      color: #5b3113;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .parchment-content .event-map-link {
+      color: #7c1423;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .roll-up-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 11px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid #9f7531;
+      background: linear-gradient(180deg, #f8ecd0 0%, #e1c386 100%);
+      color: #3b2210;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(68, 36, 10, 0.16);
+    }
+
+    .roll-up-btn:active {
+      transform: scale(0.97);
+    }
+
   </style>
 </head>
 <body class="cover-locked">
@@ -1085,9 +1489,41 @@
           <div class="eyebrow" style="position:relative; z-index:2; margin-top:24px;">Wedding Celebration</div>
 
           <h1 class="couple-names">
-            <span class="name-line">Upwan<br/>Prabhakar</span>
+            <span class="person-block">
+              <span class="royal-portrait-wrap">
+                <span class="royal-portrait-frame">
+                  <span class="royal-portrait-inner">
+                    <span class="portrait-fallback" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M5 20c0-3.8 3.2-6 7-6s7 2.2 7 6"></path>
+                      </svg>
+                      <span>Groom</span>
+                    </span>
+                    <img class="portrait-photo" src="groom.jpeg" alt="Upwan Prabhakar" onerror="this.style.display='none'" />
+                  </span>
+                </span>
+              </span>
+              <span class="name-line">Upwan<br/>Prabhakar</span>
+            </span>
             <span class="amp">&amp;</span>
-            <span class="name-line">Madhu<br/>Kumari</span>
+            <span class="person-block">
+              <span class="royal-portrait-wrap">
+                <span class="royal-portrait-frame">
+                  <span class="royal-portrait-inner">
+                    <span class="portrait-fallback" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M5 20c0-3.8 3.2-6 7-6s7 2.2 7 6"></path>
+                      </svg>
+                      <span>Bride</span>
+                    </span>
+                    <img class="portrait-photo" src="bride.jpeg" alt="Madhu Kumari" onerror="this.style.display='none'" />
+                  </span>
+                </span>
+              </span>
+              <span class="name-line">Madhu<br/>Kumari</span>
+            </span>
           </h1>
 
           <p class="hero-invite-copy">
@@ -1170,63 +1606,117 @@
 
       <section class="events-viewport" aria-label="Event cards">
         <div class="events-track" id="eventsTrack">
-          <!-- Card 1: Puja Matkor -->
+          <!-- Card 1: Puja Matkor (Shahi Sandesh Scroll) -->
           <article class="event-slide">
-            <div class="event-card paper-grain">
-              <div>
-                <span class="event-tag">Event 1 of 3</span>
-                <h3 class="event-name">Puja Matkor</h3>
-                <ul class="event-meta">
-                  <li><span class="meta-dot">✦</span><span><strong>Monday, 1st March 2027</strong></span></li>
-                  <li><span class="meta-dot">✦</span><span>3:00 PM</span></li>
-                  <li><span class="meta-dot">✦</span><span>No dress code</span></li>
-                  <li><span class="meta-dot">✦</span><span>Prabhakar's Home, Runni Saidpur</span></li>
-                </ul>
+            <div class="royal-scroll" data-scroll-id="1">
+              <div class="scroll-roller scroll-roller-top" aria-hidden="true"></div>
+              <div class="scroll-body">
+                <div class="scroll-closed-overlay">
+                  <span class="scroll-closed-title">Puja Matkor</span>
+                  <button class="rope-handle" type="button" aria-label="Tap wax seal or pull rope down to unroll Puja Matkor">
+                    <span class="silk-rope-band" aria-hidden="true"></span>
+                    <span class="seal-draggable">
+                      <span class="royal-wax-seal">U&amp;M</span>
+                      <span class="rope-tassel" aria-hidden="true"></span>
+                    </span>
+                    <span class="scroll-pull-cue">Tap seal or pull down ↓</span>
+                  </button>
+                </div>
+                <div class="parchment-content">
+                  <div class="parchment-border">
+                    <!-- <span class="parchment-shahi-label">Shahi Sandesh</span> -->
+                    <span class="event-tag">Event 1 of 3</span>
+                    <h3 class="event-name">Puja Matkor</h3>
+                    <ul class="event-meta">
+                      <li><span class="meta-dot">✦</span><span><strong>Monday, 1st March 2027</strong></span></li>
+                      <li><span class="meta-dot">✦</span><span>5:00 PM</span></li>
+                      <li><span class="meta-dot">✦</span><span>Dress in your finest, celebrate with joy!</span></li>
+                      <li><span class="meta-dot">✦</span><span>Prabhakar's Home, Runni Saidpur</span></li>
+                    </ul>
+                    <div class="event-footer-row">
+                      <span>Day 1</span>
+                      <a class="event-map-link" href="https://maps.app.goo.gl/Y2FRm78sUkKtc2jc8?g_st=ac" target="_blank" rel="noopener noreferrer">Open Map →</a>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="event-footer-row">
-                <span style="color:var(--ink-muted);">Day 1</span>
-                <a class="event-map-link" href="https://maps.app.goo.gl/Y2FRm78sUkKtc2jc8?g_st=ac" target="_blank" rel="noopener noreferrer">Open Map →</a>
-              </div>
+              <div class="scroll-roller scroll-roller-bottom" aria-hidden="true"></div>
             </div>
           </article>
 
-          <!-- Card 2: Haldi & Mehndi -->
+          <!-- Card 2: Haldi & Mehndi (Shahi Sandesh Scroll) -->
           <article class="event-slide">
-            <div class="event-card paper-grain">
-              <div>
-                <span class="event-tag">Event 2 of 3</span>
-                <h3 class="event-name">Haldi &amp; Mehndi</h3>
-                <ul class="event-meta">
-                  <li><span class="meta-dot">✦</span><span><strong>Tuesday, 2nd March 2027</strong></span></li>
-                  <li><span class="meta-dot">✦</span><span>Haldi: 10:00 AM onwards<br/>Mehndi: 4:00 PM onwards</span></li>
-                  <li><span class="meta-dot">✦</span><span>Dress code: Yellow for Haldi, Mehndi color for Mehndi</span></li>
-                  <li><span class="meta-dot">✦</span><span>Prabhakar's Home, Runni Saidpur</span></li>
-                </ul>
+            <div class="royal-scroll" data-scroll-id="2">
+              <div class="scroll-roller scroll-roller-top" aria-hidden="true"></div>
+              <div class="scroll-body">
+                <div class="scroll-closed-overlay">
+                  <span class="scroll-closed-title">Haldi &amp; Mehndi</span>
+                  <button class="rope-handle" type="button" aria-label="Tap wax seal or pull rope down to unroll Haldi and Mehndi">
+                    <span class="silk-rope-band" aria-hidden="true"></span>
+                    <span class="seal-draggable">
+                      <span class="royal-wax-seal">U&amp;M</span>
+                      <span class="rope-tassel" aria-hidden="true"></span>
+                    </span>
+                    <span class="scroll-pull-cue">Tap seal or pull down ↓</span>
+                  </button>
+                </div>
+                <div class="parchment-content">
+                  <div class="parchment-border">
+                    <!-- <span class="parchment-shahi-label">Shahi Sandesh</span> -->
+                    <span class="event-tag">Event 2 of 3</span>
+                    <h3 class="event-name">Haldi &amp; Mehndi</h3>
+                    <ul class="event-meta">
+                      <li><span class="meta-dot">✦</span><span><strong>Tuesday, 2nd March 2027</strong></span></li>
+                      <li><span class="meta-dot">✦</span><span>Haldi: 11:00 AM onwards<br/>Mehndi: 5:00 PM onwards</span></li>
+                      <li><span class="meta-dot">✦</span><span>Dress code: Yellow for Haldi, Mehndi color for Mehndi</span></li>
+                      <li><span class="meta-dot">✦</span><span>Prabhakar's Home, Runni Saidpur</span></li>
+                    </ul>
+                    <div class="event-footer-row">
+                      <span>Day 2</span>
+                      <a class="event-map-link" href="https://maps.app.goo.gl/Y2FRm78sUkKtc2jc8?g_st=ac" target="_blank" rel="noopener noreferrer">Open Map →</a>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="event-footer-row">
-                <span style="color:var(--ink-muted);">Day 2</span>
-                <a class="event-map-link" href="https://maps.app.goo.gl/Y2FRm78sUkKtc2jc8?g_st=ac" target="_blank" rel="noopener noreferrer">Open Map →</a>
-              </div>
+              <div class="scroll-roller scroll-roller-bottom" aria-hidden="true"></div>
             </div>
           </article>
 
-          <!-- Card 3: The Wedding -->
+          <!-- Card 3: The Wedding (Shahi Sandesh Scroll) -->
           <article class="event-slide">
-            <div class="event-card wedding-card">
-              <div>
-                <span class="event-tag">Event 3 of 3</span>
-                <h3 class="event-name">The Wedding</h3>
-                <ul class="event-meta">
-                  <li><span class="meta-dot">✦</span><span><strong>Wednesday, 3rd March 2027</strong></span></li>
-                  <li><span class="meta-dot">✦</span><span>4:00 PM onwards</span></li>
-                  <li><span class="meta-dot">✦</span><span>No dress code</span></li>
-                  <li><span class="meta-dot">✦</span><span>Prabhakar's Home, Runni Saidpur</span></li>
-                </ul>
+            <div class="royal-scroll" data-scroll-id="3">
+              <div class="scroll-roller scroll-roller-top" aria-hidden="true"></div>
+              <div class="scroll-body">
+                <div class="scroll-closed-overlay">
+                  <span class="scroll-closed-title">The Wedding</span>
+                  <button class="rope-handle" type="button" aria-label="Tap wax seal or pull rope down to unroll The Wedding">
+                    <span class="silk-rope-band" aria-hidden="true"></span>
+                    <span class="seal-draggable">
+                      <span class="royal-wax-seal">U&amp;M</span>
+                      <span class="rope-tassel" aria-hidden="true"></span>
+                    </span>
+                    <span class="scroll-pull-cue">Tap seal or pull down ↓</span>
+                  </button>
+                </div>
+                <div class="parchment-content">
+                  <div class="parchment-border">
+                    <!-- <span class="parchment-shahi-label">Shahi Sandesh</span> -->
+                    <span class="event-tag">Event 3 of 3</span>
+                    <h3 class="event-name">The Wedding</h3>
+                    <ul class="event-meta">
+                      <li><span class="meta-dot">✦</span><span><strong>Wednesday, 3rd March 2027</strong></span></li>
+                      <li><span class="meta-dot">✦</span><span>5:00 PM onwards</span></li>
+                      <li><span class="meta-dot">✦</span><span>Dress in your finest, celebrate with joy!</span></li>
+                      <li><span class="meta-dot">✦</span><span>Prabhakar's Home, Runni Saidpur</span></li>
+                    </ul>
+                    <div class="event-footer-row">
+                      <span>Day 3</span>
+                      <a class="event-map-link" href="https://maps.app.goo.gl/Y2FRm78sUkKtc2jc8?g_st=ac" target="_blank" rel="noopener noreferrer">Open Map →</a>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="event-footer-row">
-                <span style="color:var(--blush);">Day 3</span>
-                <a class="event-map-link" href="https://maps.app.goo.gl/Y2FRm78sUkKtc2jc8?g_st=ac" target="_blank" rel="noopener noreferrer">Open Map →</a>
-              </div>
+              <div class="scroll-roller scroll-roller-bottom" aria-hidden="true"></div>
             </div>
           </article>
         </div>
@@ -1240,7 +1730,7 @@
           </div>
           <button class="swipe-arrow" id="nextSlideBtn" type="button" aria-label="Next event">›</button>
         </div>
-        <div class="swipe-hint">Swipe cards to view all events</div>
+        <div class="swipe-hint">Swipe scrolls · Tap seal or pull rope down</div>
       </section>
 
       <!-- Warm Closing Note -->
@@ -1476,6 +1966,90 @@
       });
       updateActiveDot(closestIdx);
     }, { passive: true });
+
+    /* ---------------------------------------------------------------------
+       5. Interactive Royal Scroll ("Shahi Sandesh") — Pointer Events
+          Click/tap the red wax seal OR pull the silk rope down ~60px to
+          untie and smoothly unroll aged parchment.
+    --------------------------------------------------------------------- */
+    document.querySelectorAll(".royal-scroll").forEach((scrollEl) => {
+      const ropeHandle = scrollEl.querySelector(".rope-handle");
+      const sealDrag = scrollEl.querySelector(".seal-draggable");
+      const ropeBand = scrollEl.querySelector(".silk-rope-band");
+      const parchmentContent = scrollEl.querySelector(".parchment-content");
+
+      let dragging = false;
+      let startY = 0;
+      let currentDy = 0;
+      const PULL_THRESHOLD = 55;
+
+      function resetRopeVisuals() {
+        sealDrag.style.transform = "";
+        sealDrag.style.opacity = "";
+        ropeBand.style.transform = "";
+        ropeBand.style.opacity = "";
+      }
+
+      function unrollScroll() {
+        scrollEl.classList.add("unrolled");
+        resetRopeVisuals();
+      }
+
+      function rollUpScroll() {
+        scrollEl.classList.remove("unrolled");
+        resetRopeVisuals();
+      }
+
+      ropeHandle.addEventListener("pointerdown", (e) => {
+        if (scrollEl.classList.contains("unrolled")) return;
+        dragging = true;
+        startY = e.clientY;
+        currentDy = 0;
+        if (ropeHandle.setPointerCapture) {
+          try { ropeHandle.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+
+      ropeHandle.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        currentDy = Math.max(0, Math.min(90, e.clientY - startY));
+        const progress = Math.min(1, currentDy / PULL_THRESHOLD);
+        sealDrag.style.transform = "translateY(" + (currentDy * 0.62) + "px) scale(" + (1 - progress * 0.14) + ")";
+        sealDrag.style.opacity = String(1 - progress * 0.35);
+        ropeBand.style.transform = "translateY(calc(-50% + " + (currentDy * 0.28) + "px)) scaleY(" + (1 - progress * 0.3) + ")";
+        ropeBand.style.opacity = String(1 - progress * 0.55);
+
+        if (currentDy >= PULL_THRESHOLD) {
+          dragging = false;
+          unrollScroll();
+        }
+      });
+
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        if (currentDy < 12) {
+          // Treat quick tap/click on the wax seal as open
+          unrollScroll();
+        } else if (currentDy >= PULL_THRESHOLD) {
+          unrollScroll();
+        } else {
+          resetRopeVisuals();
+        }
+      }
+
+      ropeHandle.addEventListener("pointerup", endDrag);
+      ropeHandle.addEventListener("pointercancel", () => {
+        dragging = false;
+        resetRopeVisuals();
+      });
+
+      parchmentContent.addEventListener("click", (e) => {
+        if (!scrollEl.classList.contains("unrolled")) return;
+        if (e.target.closest("a")) return;
+        rollUpScroll();
+      });
+    });
   </script>
 </body>
 </html>
