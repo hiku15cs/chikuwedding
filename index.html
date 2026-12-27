@@ -1357,6 +1357,301 @@
       font-size: 12px;
       font-weight: 600;
     }
+
+    /* --- 1. Live Wedding Countdown --- */
+    .countdown-card {
+      position: relative;
+      z-index: 2;
+      margin-top: 12px;
+      padding: 12px 10px 10px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, var(--red-deep) 0%, #520d18 100%);
+      border: 1px solid rgba(220, 193, 147, 0.45);
+      box-shadow: 0 6px 16px rgba(79, 12, 23, 0.16);
+      color: var(--ivory);
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .cd-unit {
+      background: rgba(251, 246, 238, 0.1);
+      border: 1px solid rgba(220, 193, 147, 0.25);
+      border-radius: 10px;
+      padding: 7px 2px 6px;
+    }
+
+    .cd-num {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ivory);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .cd-num.tick {
+      transform: translateY(-2px);
+      opacity: 0.65;
+    }
+
+    .cd-lbl {
+      display: block;
+      font-size: 8px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-top: 3px;
+    }
+
+    .countdown-today {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-light);
+      padding: 6px 4px;
+    }
+
+    /* --- 2. Gentle Scroll-Reveal Entrances --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle floating shimmer dots around couple portraits */
+    .portrait-sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #fff8e1 0%, #d9b56c 65%, transparent 100%);
+      pointer-events: none;
+      z-index: 4;
+      animation: floatSparkle 3.2s ease-in-out infinite;
+    }
+
+    .portrait-sparkle.s1 { top: 4px; left: -6px; animation-delay: 0s; }
+    .portrait-sparkle.s2 { top: 20px; right: -8px; width: 4px; height: 4px; animation-delay: 0.9s; }
+    .portrait-sparkle.s3 { bottom: 14px; left: -7px; width: 4px; height: 4px; animation-delay: 1.7s; }
+    .portrait-sparkle.s4 { bottom: 4px; right: -4px; animation-delay: 2.3s; }
+
+    @keyframes floatSparkle {
+      0%, 100% { opacity: 0.25; transform: translateY(0) scale(0.75); }
+      50% { opacity: 1; transform: translateY(-5px) scale(1.2); }
+    }
+
+    /* --- 3. Gold Shimmer Sweep on Portrait Borders, Names & Wax Seal --- */
+    .royal-portrait-frame {
+      overflow: hidden;
+    }
+
+    .royal-portrait-frame::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -120%;
+      width: 55%;
+      height: 140%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 248, 220, 0.55) 50%,
+        transparent 100%
+      );
+      transform: skewX(-18deg);
+      animation: goldSweep 4.8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .wax-seal {
+      overflow: hidden;
+    }
+
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -120%;
+      width: 60%;
+      height: 140%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 250, 232, 0.58) 50%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      animation: goldSweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .couple-names .name-line {
+      background: linear-gradient(
+        100deg,
+        var(--red-deep) 0%,
+        var(--red-deep) 40%,
+        #b88842 50%,
+        var(--red-deep) 60%,
+        var(--red-deep) 100%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: nameShimmer 6s ease-in-out infinite;
+    }
+
+    @keyframes goldSweep {
+      0% { left: -120%; }
+      45%, 100% { left: 160%; }
+    }
+
+    @keyframes nameShimmer {
+      0%, 60% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    /* --- 5. Animated Gold Music Equalizer Bars --- */
+    .eq-bars {
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2.5px;
+      height: 15px;
+      width: 16px;
+    }
+
+    .music-toggle.playing .eq-bars {
+      display: flex;
+    }
+
+    .eq-bar {
+      width: 3px;
+      border-radius: 99px;
+      background: var(--gold-light);
+      height: 4px;
+      animation: eqDance 0.9s ease-in-out infinite alternate;
+    }
+
+    .eq-bar:nth-child(1) { animation-duration: 0.72s; }
+    .eq-bar:nth-child(2) { animation-duration: 0.95s; animation-delay: 0.18s; }
+    .eq-bar:nth-child(3) { animation-duration: 0.68s; animation-delay: 0.32s; }
+
+    @keyframes eqDance {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    /* --- Helpful Wedding Detail Cards --- */
+    .family-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .family-role {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red-mid);
+      margin-bottom: 1px;
+    }
+
+    .family-names {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--red-deep);
+      line-height: 1.18;
+    }
+
+    .family-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184, 146, 90, 0.45), transparent);
+      margin: 2px auto;
+      width: 70%;
+    }
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-call,
+    .btn-wa-sm,
+    .btn-share-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-call:active,
+    .btn-wa-sm:active,
+    .btn-share-wa:active {
+      transform: scale(0.97);
+    }
+
+    .btn-call {
+      background: linear-gradient(155deg, var(--red-mid) 0%, var(--red-deep) 100%);
+      color: var(--ivory);
+      box-shadow: 0 4px 12px rgba(107, 18, 32, 0.2);
+    }
+
+    .btn-wa-sm {
+      background: #1f6f4a;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(31, 111, 74, 0.2);
+    }
+
+    .btn-share-wa {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: #1f6f4a;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(31, 111, 74, 0.22);
+    }
+
   </style>
 </head>
 <body class="cover-locked">
@@ -1365,12 +1660,12 @@
 
   <!-- Floating Music Toggle Button -->
   <button class="music-toggle muted" id="musicToggleBtn" type="button" aria-label="Play wedding tune" title="Play / Pause music">
-    <!-- Speaker ON icon -->
-    <svg id="iconSoundOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-      <path d="M9 18V5l12-2v13"></path>
-      <circle cx="6" cy="18" r="3"></circle>
-      <circle cx="18" cy="16" r="3"></circle>
-    </svg>
+    <!-- Animated gold equalizer bars while playing -->
+    <span class="eq-bars" id="eqBars" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </span>
     <!-- Speaker MUTED icon -->
     <svg id="iconSoundOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -1466,6 +1761,10 @@
           <h1 class="couple-names">
             <span class="person-block">
               <span class="royal-portrait-wrap">
+                <span class="portrait-sparkle s1" aria-hidden="true"></span>
+                <span class="portrait-sparkle s2" aria-hidden="true"></span>
+                <span class="portrait-sparkle s3" aria-hidden="true"></span>
+                <span class="portrait-sparkle s4" aria-hidden="true"></span>
                 <span class="royal-portrait-frame">
                   <span class="royal-portrait-inner">
                     <span class="portrait-fallback" aria-hidden="true">
@@ -1484,6 +1783,10 @@
             <span class="amp">&amp;</span>
             <span class="person-block">
               <span class="royal-portrait-wrap">
+                <span class="portrait-sparkle s1" aria-hidden="true"></span>
+                <span class="portrait-sparkle s2" aria-hidden="true"></span>
+                <span class="portrait-sparkle s3" aria-hidden="true"></span>
+                <span class="portrait-sparkle s4" aria-hidden="true"></span>
                 <span class="royal-portrait-frame">
                   <span class="royal-portrait-inner">
                     <span class="portrait-fallback" aria-hidden="true">
@@ -1544,6 +1847,18 @@
             <span class="quick-pill-chevron" aria-hidden="true">›</span>
           </a>
 
+          <!-- Live Wedding Countdown -->
+          <div class="countdown-card" id="weddingCountdown" aria-label="Countdown to wedding">
+            <div class="countdown-label">Counting down to our big day</div>
+            <div class="countdown-grid" id="countdownGrid">
+              <div class="cd-unit"><span class="cd-num" id="cdDays">--</span><span class="cd-lbl">Days</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cdHours">--</span><span class="cd-lbl">Hours</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cdMins">--</span><span class="cd-lbl">Mins</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cdSecs">--</span><span class="cd-lbl">Secs</span></div>
+            </div>
+            <div class="countdown-today" id="countdownToday" style="display:none;">Today is the day!</div>
+          </div>
+
           <!-- Subtle bottom corner florals -->
           <svg class="floral-corner floral-bottom-left" viewBox="0 0 90 90" fill="none" aria-hidden="true">
             <path d="M6 84 C16 58, 34 40, 62 28" stroke="#8b6b43" stroke-width="1" opacity="0.5"/>
@@ -1563,7 +1878,7 @@
       </div>
 
       <!-- Swipeable Event Cards -->
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="eyebrow">Festivities</div>
         <h2 class="section-title">Celebration Schedule</h2>
         <div class="divider-floral" aria-hidden="true">
@@ -1579,7 +1894,7 @@
         </div>
       </div>
 
-      <section class="events-viewport" aria-label="Event cards">
+      <section class="events-viewport reveal" aria-label="Event cards">
         <div class="events-track" id="eventsTrack">
           <!-- Card 1: Puja Matkor (Shahi Sandesh Scroll) -->
           <article class="event-slide">
@@ -1708,12 +2023,55 @@
         <div class="swipe-hint">Swipe scrolls · Tap seal or pull rope down</div>
       </section>
 
-      <!-- Warm Closing Note -->
-      <div class="paper-stack">
+      <!-- Parents & Family Blessings -->
+      <div class="paper-stack reveal">
+        <section class="closing-card paper-grain">
+          <div class="inner-frame">
+            <div class="eyebrow">With Blessings &amp; Compliments From</div>
+            <ul class="family-list">
+              <li>
+                <span class="family-role">Parents</span>
+                <span class="family-names">Smt. Sima Prabhakar &amp; Late Vijay Prabhakar</span>
+              </li>
+              <li class="family-divider" aria-hidden="true"></li>
+              <li>
+                <span class="family-role">Elder Brother &amp; Sister-in-Law</span>
+                <span class="family-names">Navneet Prabhakar &amp; Khushi Prabhakar</span>
+              </li>
+              <li class="family-divider" aria-hidden="true"></li>
+              <li>
+                <span class="family-role">Cousins</span>
+                <span class="family-names">Pranil &amp; Pranish Prabhakar</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Contact Person (Call / WhatsApp) -->
+      <div class="paper-stack reveal">
+        <section class="closing-card paper-grain">
+          <div class="inner-frame">
+            <div class="eyebrow">Need Help Finding the Venue?</div>
+            <p class="family-names" style="margin-top:6px; font-size:21px;">Navneet Prabhakar</p>
+            <p class="closing-sub" style="margin-top:2px;">Elder Brother · +91 91 99776 717</p>
+            <div class="contact-actions">
+              <a class="btn-call" href="tel:+919199776717">Call</a>
+              <a class="btn-wa-sm" href="https://wa.me/919199776717?text=Hi%20Navneet%2C%20I%20need%20help%20finding%20the%20wedding%20venue." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Warm Closing Note + Share Invite Button -->
+      <div class="paper-stack reveal">
         <section class="closing-card paper-grain">
           <div class="inner-frame">
             <p class="closing-script">Your presence &amp; blessings mean the world to us</p>
             <p class="closing-sub">Prabhakar's Home, Runni Saidpur · 1st to 3rd March 2027</p>
+            <a class="btn-share-wa" id="shareWhatsappBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+              Share Invite on WhatsApp
+            </a>
           </div>
         </section>
       </div>
@@ -1737,7 +2095,6 @@
     --------------------------------------------------------------------- */
     const weddingAudio = document.getElementById("weddingAudio");
     const musicToggleBtn = document.getElementById("musicToggleBtn");
-    const iconSoundOn = document.getElementById("iconSoundOn");
     const iconSoundOff = document.getElementById("iconSoundOff");
 
     let isMusicPlaying = false;
@@ -1749,7 +2106,6 @@
         "aria-label",
         isMusicPlaying ? "Pause wedding music" : "Play wedding music"
       );
-      iconSoundOn.style.display = isMusicPlaying ? "block" : "none";
       iconSoundOff.style.display = isMusicPlaying ? "none" : "block";
     }
 
@@ -1968,6 +2324,7 @@
       function unrollScroll() {
         scrollEl.classList.add("unrolled");
         resetRopeVisuals();
+        spawnPetals(8);
       }
 
       function rollUpScroll() {
@@ -2025,6 +2382,91 @@
         rollUpScroll();
       });
     });
+
+    /* ---------------------------------------------------------------------
+       6. Live Wedding Countdown (3rd March 2027, 5:00 PM IST)
+    --------------------------------------------------------------------- */
+    const WEDDING_TARGET = new Date("2027-03-03T17:00:00+05:30").getTime();
+    const countdownGrid = document.getElementById("countdownGrid");
+    const countdownToday = document.getElementById("countdownToday");
+    const cdDays = document.getElementById("cdDays");
+    const cdHours = document.getElementById("cdHours");
+    const cdMins = document.getElementById("cdMins");
+    const cdSecs = document.getElementById("cdSecs");
+
+    function setCountdownValue(el, nextVal) {
+      const str = String(nextVal).padStart(2, "0");
+      if (el.textContent !== str) {
+        el.classList.add("tick");
+        setTimeout(() => {
+          el.textContent = str;
+          el.classList.remove("tick");
+        }, 120);
+      }
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = WEDDING_TARGET - now;
+      if (diff <= 0) {
+        countdownGrid.style.display = "none";
+        countdownToday.style.display = "block";
+        const nowDate = new Date(now);
+        const isWeddingDay =
+          nowDate.getFullYear() === 2027 &&
+          nowDate.getMonth() === 2 &&
+          nowDate.getDate() === 3;
+        countdownToday.textContent = isWeddingDay
+          ? "Today is the day!"
+          : "Happily Married!";
+        return;
+      }
+      const totalSecs = Math.floor(diff / 1000);
+      const days = Math.floor(totalSecs / 86400);
+      const hours = Math.floor((totalSecs % 86400) / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+      setCountdownValue(cdDays, days);
+      setCountdownValue(cdHours, hours);
+      setCountdownValue(cdMins, mins);
+      setCountdownValue(cdSecs, secs);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ---------------------------------------------------------------------
+       7. Gentle Scroll-Reveal Entrances (IntersectionObserver)
+    --------------------------------------------------------------------- */
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("revealed");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("revealed"));
+    }
+
+    /* ---------------------------------------------------------------------
+       8. One-Tap Share Invite on WhatsApp
+    --------------------------------------------------------------------- */
+    const shareWhatsappBtn = document.getElementById("shareWhatsappBtn");
+    if (shareWhatsappBtn) {
+      const inviteLink = window.location.href.split("#")[0];
+      const shareText =
+        "You are warmly invited to the wedding of Upwan Prabhakar & Madhu Kumari (1st - 3rd March 2027) at Prabhakar's Home, Runni Saidpur. Open invite: " +
+        inviteLink;
+      shareWhatsappBtn.href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+    }
   </script>
 </body>
 </html>
